@@ -1,0 +1,51 @@
+{
+  "name": "deepaksriram-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "postbuild": "node scripts/postbuild.mjs",
+    "start": "node scripts/serve-out.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "postinstall": "node scripts/wasm-fallbacks.mjs",
+    "predev": "node scripts/wasm-fallbacks.mjs",
+    "prebuild": "node scripts/wasm-fallbacks.mjs",
+    "compare": "node scripts/compare.mjs",
+    "test:e2e": "playwright test",
+    "compare:intro": "node scripts/intro-frames.mjs",
+    "icons": "node scripts/icons.mjs",
+    "og": "node scripts/og.mjs",
+    "lighthouse": "lhci autorun"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.18.0",
+    "@next/swc-wasm-nodejs": "16.5.3",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.3",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0",
+    "vitest": "^3.2.7"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4"
+  }
+}

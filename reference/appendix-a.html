@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Deepaksriram K: Full stack and mobile developer</title>
+    <meta
+      name="claude:search"
+      content="A complete responsive developer portfolio website for a full stack and mobile developer. A skippable cinematic intro leads to a hero, project poster cards that open case studies, a transit-map skills section, an experience timeline and a contact section. Light and dark themes for desktop and mobile."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var t = localStorage.getItem("th");
+      } catch (e) {}
+      document.documentElement.dataset.theme =
+        t || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f5f0;
+        --ink: #14141a;
+        --mute: #5b5b66;
+        --ln: #dcd9d1;
+        --cd: #fff;
+        --ac: #ff5a1f;
+        --ai: #c93d14;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #0d0e14;
+          --ink: #ecebf5;
+          --mute: #9a9aa8;
+          --ln: #262838;
+          --cd: #151722;
+          --ai: #ff8a63;
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0d0e14;
+        --ink: #ecebf5;
+        --mute: #9a9aa8;
+        --ln: #262838;
+        --cd: #151722;
+        --ai: #ff8a63;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 4.5rem;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 1rem/1.6 "Bricolage Grotesque",
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .ns {
+        overflow: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .w {
+        width: min(1120px, 100% - 2.4rem);
+        margin-inline: auto;
+      }
+      section {
+        padding: clamp(4rem, 9vw, 7rem) 0;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.02;
+        margin: 0;
+      }
+      h2 {
+        font-size: clamp(2rem, 5vw, 3.4rem);
+      }
+      .mo {
+        font:
+          0.78rem "JetBrains Mono",
+          monospace;
+        color: var(--mute);
+        margin: 0 0 0.6rem;
+      }
+      .lead {
+        font-size: clamp(1.05rem, 2vw, 1.25rem);
+        color: var(--mute);
+        max-width: 36rem;
+        margin: 0.8rem 0 0;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(1.4rem);
+        transition:
+          opacity 0.7s ease var(--d, 0s),
+          transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s);
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      .hd {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: calc(0.7rem + env(safe-area-inset-top, 0px)) max(1.2rem, calc((100% - 1120px) / 2)) 0.7rem;
+        background: var(--bg);
+        border-bottom: 1px solid var(--ln);
+      }
+      .lg {
+        font-weight: 800;
+        margin-right: auto;
+      }
+      .nav {
+        display: flex;
+        gap: 1.6rem;
+        font-size: 0.92rem;
+        margin-right: 0.6rem;
+      }
+      .nav a {
+        color: var(--mute);
+      }
+      .nav a.on {
+        color: var(--ink);
+      }
+      .ib {
+        width: 2.3rem;
+        height: 2.3rem;
+        border: 1px solid var(--ln);
+        background: none;
+        color: var(--ink);
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      #mb {
+        display: none;
+      }
+      @media (max-width: 759px) {
+        #mb {
+          display: block;
+        }
+        .nav {
+          position: fixed;
+          top: 3.6rem;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          gap: 1rem;
+          margin: 0;
+          padding: 1.2rem;
+          background: var(--bg);
+          border-bottom: 1px solid var(--ln);
+          transform: translateY(-130%);
+          transition: transform 0.35s;
+        }
+        .nav.o {
+          transform: none;
+        }
+        .nav a {
+          font-size: 1.25rem;
+          color: var(--ink);
+        }
+      }
+      .prog {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--ac);
+        transform: scaleX(0);
+        transform-origin: left;
+        z-index: 60;
+      }
+      .hero {
+        padding-top: 7rem;
+        min-height: 100svh;
+        display: grid;
+        align-items: center;
+      }
+      .hg {
+        display: grid;
+        gap: 3rem;
+        align-items: center;
+      }
+      .av {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font:
+          0.8rem "JetBrains Mono",
+          monospace;
+        color: var(--mute);
+      }
+      .av i {
+        width: 0.65rem;
+        height: 0.65rem;
+        border-radius: 50%;
+        background: #1fa971;
+        box-shadow: 0 0 0 0.25rem #1fa97133;
+      }
+      .hero h1 {
+        font-size: clamp(2.8rem, 8vw, 5.6rem);
+        margin: 0.9rem 0 0;
+      }
+      .hero em,
+      .big em {
+        font-style: normal;
+        color: var(--ai);
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin: 2rem 0;
+      }
+      .bt {
+        display: inline-flex;
+        padding: 0.8rem 1.4rem;
+        border-radius: 0.6rem;
+        font-weight: 700;
+        border: 1px solid var(--ink);
+      }
+      .bt.p {
+        background: var(--ac);
+        border-color: var(--ac);
+        color: #14141a;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--ln);
+      }
+      .stats div {
+        padding: 1rem 1rem 0 0;
+        font-size: 0.85rem;
+        color: var(--mute);
+      }
+      .stats b {
+        display: block;
+        font:
+          800 clamp(2rem, 5vw, 3rem)/1 "Bricolage Grotesque",
+          sans-serif;
+        color: var(--ink);
+        letter-spacing: -0.03em;
+      }
+      .hg > div {
+        max-width: 52rem;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.6rem;
+      }
+      .tags span {
+        background: var(--cd);
+        border: 1px solid var(--ln);
+        border-radius: 2rem;
+        padding: 0.4rem 0.9rem;
+        font:
+          600 0.8rem "JetBrains Mono",
+          monospace;
+      }
+      .pgrid {
+        display: grid;
+        gap: 1.2rem;
+        margin-top: 2.4rem;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 620px) {
+        .pgrid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (min-width: 1000px) {
+        .pgrid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .pc {
+        position: relative;
+        border: 0;
+        text-align: left;
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+        min-height: 19rem;
+        border-radius: 1rem;
+        padding: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+        transition:
+          transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.35s;
+      }
+      .pc:hover,
+      .pc:focus-visible {
+        transform: translateY(-0.5rem);
+        box-shadow:
+          0 0 0 0.2rem var(--ac),
+          0 1.4rem 2.6rem #0004;
+      }
+      .pc.static {
+        cursor: default;
+      }
+      .pc.static:hover {
+        transform: none;
+        box-shadow: none;
+      }
+      .pc::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(#0000 35%, #000a);
+      }
+      .pc > * {
+        position: relative;
+        z-index: 1;
+      }
+      .pc b {
+        font:
+          400 clamp(1.7rem, 3vw, 2rem)/1 Anton,
+          Impact,
+          sans-serif;
+        text-transform: uppercase;
+      }
+      .pc small {
+        color: #ffffffd0;
+        font-size: 0.9rem;
+      }
+      .go {
+        margin-top: 0.9rem;
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+      .bd {
+        position: absolute !important;
+        top: 1rem;
+        left: 1rem;
+        background: #fff;
+        color: #14141a;
+        border-radius: 2rem;
+        padding: 0.2rem 0.7rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+      .c1 {
+        background: linear-gradient(160deg, #4f74ff, #1b2f9e);
+      }
+      .c2 {
+        background: linear-gradient(160deg, #2dd4bf, #0b6b63);
+      }
+      .c3 {
+        background: linear-gradient(160deg, #fbbf24, #b4690e);
+      }
+      .c4 {
+        background: linear-gradient(160deg, #86efac, #2f7a49);
+      }
+      .mm {
+        margin-top: 2.4rem;
+      }
+      .sv {
+        display: none;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      @media (min-width: 760px) {
+        .sv {
+          display: block;
+        }
+        .lc {
+          display: none;
+        }
+      }
+      .lc > div {
+        border-left: 0.4rem solid var(--c);
+        background: var(--cd);
+        border-radius: 0.6rem;
+        padding: 0.9rem 1rem;
+        margin: 0.8rem 0;
+      }
+      .lc p {
+        margin: 0.2rem 0 0;
+        color: var(--mute);
+      }
+      .sv text {
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        fill: var(--ink);
+        text-anchor: middle;
+      }
+      .sv .lbl {
+        font-size: 16px;
+        text-anchor: start;
+      }
+      .sv .pl text {
+        fill: #fff;
+        font-size: 12px;
+      }
+      .sv .sm {
+        font-size: 10.5px;
+        font-weight: 400;
+        opacity: 0.7;
+      }
+      .sv .ln {
+        fill: none;
+        stroke-width: 12;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 1.4s ease-in-out var(--t);
+      }
+      .in .ln {
+        stroke-dashoffset: 0;
+      }
+      .sv .s {
+        fill: var(--cd);
+        stroke: var(--ink);
+        stroke-width: 3.5;
+      }
+      .sv .pp {
+        opacity: 0;
+        transform: scale(0.3);
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+          opacity 0.4s ease var(--t),
+          transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) var(--t);
+      }
+      .in .pp {
+        opacity: 1;
+        transform: none;
+      }
+      .sv .tx {
+        opacity: 0;
+        transition: opacity 0.5s ease var(--t);
+      }
+      .in .tx {
+        opacity: 1;
+      }
+      .sv .tr {
+        fill: #fff;
+        stroke: var(--ink);
+        stroke-width: 3;
+      }
+      .tl {
+        margin-top: 2.4rem;
+        border-left: 2px solid var(--ln);
+        padding-left: 1.8rem;
+      }
+      .ti {
+        position: relative;
+        padding-bottom: 2.2rem;
+      }
+      .ti::before {
+        content: "";
+        position: absolute;
+        left: -2.55rem;
+        top: 0.4rem;
+        width: 0.9rem;
+        height: 0.9rem;
+        border-radius: 50%;
+        background: var(--ac);
+        box-shadow: 0 0 0 0.3rem var(--bg);
+      }
+      .ti h3 {
+        font-size: 1.5rem;
+      }
+      .ti p {
+        margin: 0.4rem 0 0;
+        color: var(--mute);
+        max-width: 40rem;
+      }
+      .dk {
+        background: #07070a;
+        color: #f3f1ec;
+        text-align: center;
+        background-image: radial-gradient(ellipse at 50% 120%, #ff5a1f33, #0000 60%);
+      }
+      .dk .mo {
+        color: #bdb9ae;
+      }
+      .dk .lead {
+        color: #bdb9ae;
+      }
+      .big {
+        font:
+          400 clamp(3rem, 12vw, 9rem)/0.95 Anton,
+          Impact,
+          sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0;
+      }
+      .dk .bt {
+        border-color: #f3f1ec55;
+        color: #f3f1ec;
+      }
+      .dk .bt.p {
+        color: #14141a;
+        border-color: var(--ac);
+      }
+      footer {
+        padding: 1.6rem 1.2rem calc(1.6rem + env(safe-area-inset-bottom, 0px));
+        text-align: center;
+        font:
+          0.78rem "JetBrains Mono",
+          monospace;
+        color: #bdb9ae;
+        background: #07070a;
+        border-top: 1px solid #ffffff1a;
+      }
+      dialog {
+        border: 0;
+        padding: 0;
+        width: min(44rem, 100% - 1.6rem);
+        max-height: calc(100dvh - 2rem);
+        overflow: auto;
+        border-radius: 1rem;
+        background: var(--bg);
+        color: var(--ink);
+        box-shadow: 0 2rem 6rem #0008;
+      }
+      dialog::backdrop {
+        background: #07070acc;
+        backdrop-filter: blur(6px);
+      }
+      dialog[open] {
+        animation: dg 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .dh {
+        position: relative;
+        padding: 1.6rem;
+        color: #fff;
+      }
+      .dh .mo {
+        color: #ffffffcc;
+      }
+      .dh h3 {
+        font:
+          400 clamp(2rem, 6vw, 3rem)/1 Anton,
+          Impact,
+          sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0;
+      }
+      .x {
+        position: absolute;
+        top: 0.9rem;
+        right: 0.9rem;
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 50%;
+        border: 0;
+        background: #0006;
+        color: #fff;
+        font-size: 1.3rem;
+        cursor: pointer;
+      }
+      .db {
+        padding: 1.4rem 1.6rem 1.8rem;
+      }
+      .sp {
+        display: grid;
+        grid-template-columns: 6rem 1fr;
+        gap: 0.8rem;
+        padding: 0.7rem 0;
+        border-top: 1px solid var(--ln);
+      }
+      .sp span {
+        font:
+          0.78rem "JetBrains Mono",
+          monospace;
+        color: var(--mute);
+        padding-top: 0.2rem;
+      }
+      .db ul {
+        margin: 1rem 0 0;
+        padding-left: 1.2rem;
+      }
+      @media (max-width: 620px) {
+        dialog {
+          width: 100%;
+          max-height: 92dvh;
+          margin: auto 0 0;
+          border-radius: 1rem 1rem 0 0;
+        }
+        .sp {
+          grid-template-columns: 1fr;
+          gap: 0.2rem;
+        }
+      }
+      #intro {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #07070a;
+        color: #f3f1ec;
+        transition: opacity 0.6s;
+        overflow: hidden;
+      }
+      .cd {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        text-wrap: balance;
+        padding: 0 1.5rem;
+        opacity: 0;
+        font:
+          400 clamp(2.4rem, 8.5vw, 6.2rem)/1 Anton,
+          Impact,
+          sans-serif;
+        text-transform: uppercase;
+        animation: cut var(--d) var(--t) forwards;
+      }
+      .cd em {
+        font-style: normal;
+        color: var(--ac);
+      }
+      .cd.h {
+        font-size: clamp(4.5rem, 18vw, 12rem);
+        animation: hit var(--d) var(--t) ease-out forwards;
+      }
+      .tt {
+        display: block;
+        white-space: nowrap;
+        font-size: clamp(2.4rem, 10.5vw, 8rem);
+        opacity: 0;
+        letter-spacing: 0.35em;
+        animation: trk 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) var(--t) forwards;
+      }
+      .cd small {
+        font:
+          400 clamp(0.7rem, 1.6vw, 1rem)/1.6 "JetBrains Mono",
+          monospace;
+        letter-spacing: 0.3em;
+        color: #bdb9ae;
+        margin-top: 1.4rem;
+        opacity: 0;
+        animation: fi 0.5s ease var(--t) forwards;
+      }
+      .fl {
+        position: absolute;
+        top: -10%;
+        bottom: -10%;
+        left: 0;
+        width: 35%;
+        background: linear-gradient(90deg, #0000, #ff5a1f66, #1ec8c855, #0000);
+        filter: blur(24px);
+        transform: translateX(-120%) skewX(-18deg);
+        opacity: 0;
+        mix-blend-mode: screen;
+        animation: sw 1.5s ease-in-out 5.1s forwards;
+      }
+      .gr {
+        position: absolute;
+        inset: -20%;
+        opacity: 0.14;
+        mix-blend-mode: overlay;
+        pointer-events: none;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        animation: gn 0.6s steps(6) infinite;
+      }
+      .vg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(ellipse at center, #0000 50%, #000b 100%);
+      }
+      #skip {
+        position: absolute;
+        right: 1.2rem;
+        bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+        z-index: 5;
+        background: none;
+        color: #f3f1ec;
+        border: 1px solid #f3f1ec55;
+        border-radius: 2rem;
+        padding: 0.5rem 1.1rem;
+        font:
+          0.78rem "JetBrains Mono",
+          monospace;
+        cursor: pointer;
+      }
+      @keyframes cut {
+        0% {
+          opacity: 0;
+          transform: scale(1.12);
+        }
+        6% {
+          opacity: 1;
+        }
+        92% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1);
+        }
+      }
+      @keyframes hit {
+        0% {
+          opacity: 1;
+          transform: scale(1.35);
+        }
+        99% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      @keyframes trk {
+        to {
+          opacity: 1;
+          letter-spacing: 0.02em;
+        }
+      }
+      @keyframes fi {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes sw {
+        0% {
+          opacity: 1;
+          transform: translateX(-120%) skewX(-18deg);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(380%) skewX(-18deg);
+        }
+      }
+      @keyframes gn {
+        0% {
+          transform: translate(0, 0);
+        }
+        25% {
+          transform: translate(-3%, 2%);
+        }
+        50% {
+          transform: translate(2%, -3%);
+        }
+        75% {
+          transform: translate(3%, 3%);
+        }
+        100% {
+          transform: translate(0, 0);
+        }
+      }
+      @keyframes dg {
+        from {
+          opacity: 0;
+          transform: translateY(1.2rem) scale(0.98);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+        .rv,
+        .sv .pp,
+        .sv .tx {
+          opacity: 1;
+          transform: none;
+        }
+        .sv .ln {
+          stroke-dashoffset: 0;
+        }
+        #intro,
+        .sv .tr {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="ns">
+    <div id="intro">
+      <div class="cd" style="--t: 0.2s; --d: 1.6s">Exam prep needed <em>one place.</em></div>
+      <div class="cd" style="--t: 1.7s; --d: 1.5s">Clinics needed <em>one system.</em></div>
+      <div class="cd" style="--t: 3.2s; --d: 1.3s">One developer built <em>both.</em></div>
+      <div class="cd h" style="--t: 4.5s; --d: 0.2s">React.</div>
+      <div class="cd h" style="--t: 4.7s; --d: 0.2s">Node.</div>
+      <div class="cd h" style="--t: 4.9s; --d: 0.2s"><em>Postgres.</em></div>
+      <div class="cd" style="--t: 5.1s; --d: 2.9s">
+        <span class="tt" style="--t: 5.2s">Deepaksriram K</span
+        ><small style="--t: 6.1s">Full stack and mobile developer</small>
+      </div>
+      <i class="fl"></i>
+      <div class="gr"></div>
+      <div class="vg"></div>
+      <button id="skip">Skip intro</button>
+    </div>
+    <div class="prog"></div>
+    <header class="hd">
+      <a class="lg" href="#home">Deepaksriram K</a>
+      <nav class="nav" id="nav">
+        <a href="#work">Work</a><a href="#skills">Skills</a><a href="#proof">Proof</a
+        ><a href="#contact">Contact</a>
+      </nav>
+      <button class="ib" id="th" aria-label="Toggle theme">◐</button
+      ><button class="ib" id="mb" aria-label="Menu">☰</button>
+    </header>
+    <main>
+      <section id="home" class="hero">
+        <div class="w hg">
+          <div>
+            <span class="av rv"><i></i>Open to internships</span>
+            <h1 class="rv" style="--d: 0.1s">I build apps that <em>ship.</em></h1>
+            <p class="lead rv" style="--d: 0.2s">
+              Full stack and mobile developer. Two apps live on Google Play, built with React, Node.js and
+              PostgreSQL.
+            </p>
+            <div class="cta rv" style="--d: 0.3s">
+              <a class="bt p" href="#work">View my work</a><a class="bt" href="#contact">Get in touch</a>
+            </div>
+            <div class="stats rv" style="--d: 0.4s">
+              <div><b data-n="2">2</b>apps on Google Play</div>
+              <div><b data-n="1">1</b>live internship product</div>
+              <div><b data-n="4">4</b>projects shipped or built</div>
+            </div>
+            <div class="tags rv" style="--d: 0.5s">
+              <span>React Native</span><span>Node.js</span><span>PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="w">
+          <p class="mo rv">Work</p>
+          <h2 class="rv">Now showing</h2>
+          <p class="lead rv">Four projects. Cards with an arrow open a case study.</p>
+          <div class="pgrid">
+            <div class="pc c1 rv static">
+              <span class="bd">Live on Google Play</span><b>Vinaa</b><small>Exam prep app</small>
+            </div>
+            <button type="button" class="pc c2 rv" style="--d: 0.08s">
+              <span class="bd">Live on Google Play</span><b>SAAI Clinic</b><small>Clinic management</small
+              ><span class="go">View case study →</span>
+            </button>
+            <button type="button" class="pc c3 rv" style="--d: 0.16s">
+              <span class="bd">Internship product</span><b>iGEN</b><small>Talent acquisition</small
+              ><span class="go">View case study →</span>
+            </button>
+            <button type="button" class="pc c4 rv" style="--d: 0.24s">
+              <span class="bd">YOLOv8</span><b>Waste Detection</b><small>AI project</small
+              ><span class="go">View case study →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="w">
+          <p class="mo rv">Behind the scenes</p>
+          <h2 class="rv">Skills are lines.</h2>
+          <p class="lead rv">Projects are the interchanges where they meet.</p>
+          <div class="mm rv">
+            <svg
+              class="sv"
+              viewBox="0 24 600 450"
+              role="img"
+              aria-label="Metro map of skills converging on open to internships"
+            >
+              <path class="ln" pathLength="1" stroke="#2b50ff" style="--t: 0.2s" d="M90 120H410L560 270" />
+              <path class="ln" pathLength="1" stroke="#ff7a1a" style="--t: 0.5s" d="M90 220H510L560 270" />
+              <path class="ln" pathLength="1" stroke="#12a36b" style="--t: 0.8s" d="M90 320H510L560 270" />
+              <path class="ln" pathLength="1" stroke="#8b3dff" style="--t: 1.1s" d="M90 420H410L560 270" />
+              <g class="tx pl" style="--t: 0.1s">
+                <rect x="12" y="109" width="78" height="22" rx="11" fill="#2b50ff" />
+                <text x="51" y="124.5">Frontend</text>
+              </g>
+              <g class="tx pl" style="--t: 0.1s">
+                <rect x="12" y="209" width="78" height="22" rx="11" fill="#ff7a1a" />
+                <text x="51" y="224.5">Backend</text>
+              </g>
+              <g class="tx pl" style="--t: 0.1s">
+                <rect x="12" y="309" width="78" height="22" rx="11" fill="#12a36b" />
+                <text x="51" y="324.5">Mobile</text>
+              </g>
+              <g class="tx pl" style="--t: 0.1s">
+                <rect x="12" y="409" width="78" height="22" rx="11" fill="#8b3dff" />
+                <text x="51" y="424.5">AI</text>
+              </g>
+              <g style="--t: 1.2s">
+                <circle class="pp s" cx="140" cy="120" r="7" />
+                <text class="tx" x="140" y="146">React</text>
+              </g>
+              <g style="--t: 1.4s">
+                <circle class="pp s" cx="210" cy="120" r="7" />
+                <text class="tx" x="210" y="146">TypeScript</text>
+              </g>
+              <g style="--t: 1.6s">
+                <circle class="pp s" cx="140" cy="220" r="7" />
+                <text class="tx" x="140" y="246">Node.js</text>
+              </g>
+              <g style="--t: 1.8s">
+                <circle class="pp s" cx="210" cy="220" r="7" />
+                <text class="tx" x="210" y="246">PostgreSQL</text>
+              </g>
+              <g style="--t: 2s">
+                <circle class="pp s" cx="140" cy="320" r="7" />
+                <text class="tx" x="140" y="346">React Native</text>
+              </g>
+              <g style="--t: 2.2s">
+                <circle class="pp s" cx="210" cy="320" r="7" style="stroke-dasharray: 3 3" />
+                <text class="tx" x="210" y="346">
+                  Flutter
+                  <tspan class="sm" x="210" dy="14">learning</tspan>
+                </text>
+              </g>
+              <g style="--t: 2.4s">
+                <circle class="pp s" cx="140" cy="420" r="7" />
+                <text class="tx" x="140" y="446">Python</text>
+              </g>
+              <g style="--t: 2.6s">
+                <circle class="pp s" cx="210" cy="420" r="7" />
+                <text class="tx" x="210" y="446">YOLOv8</text>
+              </g>
+              <g style="--t: 3s">
+                <rect class="pp s" x="259" y="109" width="22" height="122" rx="11" />
+                <text class="tx lbl" transform="translate(272 100) rotate(-45)">iGEN</text>
+              </g>
+              <g style="--t: 3.5s">
+                <rect class="pp s" x="319" y="209" width="22" height="122" rx="11" />
+                <text class="tx lbl" transform="translate(332 200) rotate(-45)">Vinaa</text>
+              </g>
+              <g style="--t: 4s">
+                <rect class="pp s" x="379" y="109" width="22" height="222" rx="11" />
+                <text class="tx lbl" transform="translate(392 100) rotate(-45)">SAAI Clinic</text>
+              </g>
+              <g style="--t: 4.5s">
+                <circle class="pp s" cx="330" cy="420" r="12" />
+                <text class="tx" x="330" y="452">Waste Detection</text>
+              </g>
+              <g style="--t: 5.5s">
+                <g class="pp">
+                  <circle class="s" cx="560" cy="270" r="18" style="stroke-width: 4" />
+                  <circle cx="560" cy="270" r="7" fill="#ff6a3d" />
+                </g>
+              </g>
+              <circle class="tr" r="6.5">
+                <animateMotion dur="5s" repeatCount="indefinite" path="M90 120H410L560 270" />
+              </circle>
+              <circle class="tr" r="6.5">
+                <animateMotion dur="5s" begin="1s" repeatCount="indefinite" path="M90 220H510L560 270" />
+              </circle>
+              <circle class="tr" r="6.5">
+                <animateMotion dur="5s" begin="2s" repeatCount="indefinite" path="M90 320H510L560 270" />
+              </circle>
+              <circle class="tr" r="6.5">
+                <animateMotion dur="5s" begin="3s" repeatCount="indefinite" path="M90 420H410L560 270" />
+              </circle>
+            </svg>
+            <div class="lc">
+              <div style="--c: #2b50ff">
+                <b>Frontend</b>
+                <p>React, TypeScript</p>
+              </div>
+              <div style="--c: #ff7a1a">
+                <b>Backend</b>
+                <p>Node.js, PostgreSQL</p>
+              </div>
+              <div style="--c: #12a36b">
+                <b>Mobile</b>
+                <p>React Native, Flutter (learning)</p>
+              </div>
+              <div style="--c: #8b3dff">
+                <b>AI</b>
+                <p>Python, YOLOv8</p>
+              </div>
+              <p class="lead">
+                Vinaa joins Backend and Mobile. SAAI Clinic joins Frontend, Backend and Mobile. iGEN joins
+                Frontend and Backend.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="proof">
+        <div class="w">
+          <p class="mo rv">Proof</p>
+          <h2 class="rv">Experience and education</h2>
+          <div class="tl">
+            <div class="ti rv">
+              <span class="mo">May–Aug 2026</span>
+              <h3>Software Developer Intern</h3>
+              <p>
+                iGen Services and Solutions. Built the Talent Acquisition App with Google Drive, Excel and PDF
+                reports, then ran a security and performance audit.
+              </p>
+            </div>
+            <div class="ti rv">
+              <span class="mo">Shipped</span>
+              <h3>Two apps on Google Play</h3>
+              <p>Vinaa and SAAI Clinic, built solo from database to mobile app.</p>
+            </div>
+            <div class="ti rv">
+              <span class="mo">Pre-final year</span>
+              <h3>B.Tech Information Technology</h3>
+              <p>Nandha Engineering College, Erode. Currently learning Flutter.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="dk">
+        <div class="w">
+          <p class="mo">Contact</p>
+          <h2 class="big rv">Open to <em>internships.</em></h2>
+          <p class="lead rv" style="margin-inline: auto">Let’s build something together.</p>
+          <div class="cta rv" style="justify-content: center">
+            <a class="bt p" href="mailto:hello@yourdomain.dev">Email me</a
+            ><a class="bt" href="https://github.com/Deepaksriramk" target="_blank" rel="noopener">GitHub</a
+            ><a class="bt" href="https://www.linkedin.com/in/deepaksriramk1904" target="_blank" rel="noopener"
+              >LinkedIn</a
+            ><a class="bt" href="#">Resume</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>© 2026 Deepaksriram K · Erode, Tamil Nadu</footer>
+    <dialog id="dlg"></dialog>
+    <script>
+      (function () {
+        const $ = (q, r = document) => r.querySelector(q),
+          $$ = (q, r = document) => [...r.querySelectorAll(q)],
+          R = document.documentElement;
+        const RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
+        $("#th").onclick = () => {
+          const t = R.dataset.theme === "dark" ? "light" : "dark";
+          R.dataset.theme = t;
+          try {
+            localStorage.setItem("th", t);
+          } catch (e) {}
+        };
+        $("#mb").onclick = () => $("#nav").classList.toggle("o");
+        $$(".nav a").forEach((a) => (a.onclick = () => $("#nav").classList.remove("o")));
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.15 },
+        );
+        const cn = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (!e.isIntersecting) return;
+              cn.unobserve(e.target);
+              if (RM) return;
+              const n = +e.target.dataset.n;
+              let s = 0;
+              const f = (t) => {
+                s = s || t;
+                const p = Math.min((t - s) / 900, 1);
+                e.target.textContent = Math.round(n * p);
+                if (p < 1) requestAnimationFrame(f);
+              };
+              requestAnimationFrame(f);
+            }),
+          { threshold: 0.6 },
+        );
+        function boot() {
+          $$(".rv").forEach((e) => io.observe(e));
+          $$("[data-n]").forEach((e) => {
+            if (!RM) e.textContent = "0";
+            cn.observe(e);
+          });
+        }
+        const pr = $(".prog"),
+          links = $$(".nav a"),
+          secs = links.map((a) => $(a.getAttribute("href")));
+        addEventListener(
+          "scroll",
+          () => {
+            const h = document.body.scrollHeight - innerHeight;
+            pr.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")";
+            let c = -1;
+            secs.forEach((s, i) => {
+              if (s.getBoundingClientRect().top < innerHeight * 0.4) c = i;
+            });
+            links.forEach((a, i) => a.classList.toggle("on", i === c));
+          },
+          { passive: true },
+        );
+        const P = [
+          {
+            c: 2,
+            n: "SAAI Clinic",
+            k: "Clinic management app",
+            p: "A physiotherapy clinic needed patient records, treatment plans and payments in one place.",
+            r: "Solo full stack developer",
+            s: "Android and web",
+            o: "Live on Google Play",
+            b: [
+              "Patient registration and assessments",
+              "Treatment plans, follow-ups and payments",
+              "PDF evaluation reports",
+            ],
+          },
+          {
+            c: 3,
+            n: "iGEN",
+            k: "Internship product",
+            p: "A recruitment and placement team needed to track talent acquisition work in one system.",
+            r: "Software developer intern, iGen Services and Solutions",
+            s: "Web app, Google Drive, Excel and PDF reports",
+            o: "Delivered during my internship (May–Aug 2026)",
+            b: [
+              "The Talent Acquisition App",
+              "Google Drive, Excel import and export, PDF reports",
+              "A security, performance and deployment audit",
+            ],
+          },
+          {
+            c: 4,
+            n: "Waste Detection",
+            k: "AI project",
+            p: "Waste needs to be detected and measured automatically from images.",
+            r: "Team of four (semester project)",
+            s: "Python, YOLOv8",
+            o: "Completed with a full project report",
+            b: [
+              "Detects waste in images with YOLOv8",
+              "Quantifies the detected waste",
+              "Documented in a written project report",
+            ],
+          },
+        ];
+        const dl = $("#dlg");
+        $$("button.pc").forEach(
+          (b, i) =>
+            (b.onclick = () => {
+              const p = P[i];
+              dl.innerHTML =
+                '<div class="dh c' +
+                p.c +
+                '"><button class="x" aria-label="Close">×</button><p class="mo">' +
+                p.k +
+                "</p><h3>" +
+                p.n +
+                '</h3></div><div class="db"><div class="sp"><span>Problem</span><p>' +
+                p.p +
+                '</p></div><div class="sp"><span>Role</span><p>' +
+                p.r +
+                '</p></div><div class="sp"><span>Stack</span><p>' +
+                p.s +
+                '</p></div><div class="sp"><span>Outcome</span><p>' +
+                p.o +
+                "</p></div><ul>" +
+                p.b.map((x) => "<li>" + x + "</li>").join("") +
+                "</ul></div>";
+              dl.showModal();
+              document.body.classList.add("ns");
+              $(".x", dl).onclick = () => dl.close();
+            }),
+        );
+        dl.addEventListener("click", (e) => {
+          if (e.target === dl) dl.close();
+        });
+        dl.addEventListener("close", () => document.body.classList.remove("ns"));
+        const it = $("#intro");
+        let seen,
+          done = false;
+        try {
+          seen = sessionStorage.getItem("seen");
+        } catch (e) {}
+        function end() {
+          if (done) return;
+          done = true;
+          it.style.opacity = 0;
+          setTimeout(() => it.remove(), 600);
+          document.body.classList.remove("ns");
+          try {
+            sessionStorage.setItem("seen", "1");
+          } catch (e) {}
+          boot();
+        }
+        if (seen || RM) {
+          done = true;
+          it.remove();
+          document.body.classList.remove("ns");
+          boot();
+        } else {
+          setTimeout(end, 8000);
+          $("#skip").onclick = end;
+        }
+      })();
+    </script>
+  </body>
+</html>
