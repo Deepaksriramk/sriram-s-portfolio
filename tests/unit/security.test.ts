@@ -1,7 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { jsonLd, pageMeta, xHandle } from "@/lib/seo";
-import { CSP, FORM_ORIGIN, headersFile, scriptPolicy, vercelHeaders } from "../../scripts/security-headers.mjs";
+import {
+  CSP,
+  FORM_ORIGIN,
+  headersFile,
+  scriptPolicy,
+  vercelHeaders,
+} from "../../scripts/security-headers.mjs";
 
 describe("security headers", () => {
   it("vercel.json matches scripts/security-headers.mjs", () => {

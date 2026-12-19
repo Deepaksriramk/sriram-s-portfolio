@@ -7,15 +7,21 @@ export function Hero() {
   return (
     <section id="home" className="hero">
       <div className="w hg">
-        <div>
+        <div className="ht">
           <span className="av rv">
             <i />
             {profile.status}
           </span>
           <h1 className="rv" style={vars({ "--d": ".1s" })}>
-            {hero.headline.text} <em>{hero.headline.accent}</em>
+            {profile.name}
           </h1>
-          <p className="lead rv" style={vars({ "--d": ".2s" })}>
+          <p className="ht-role rv" style={vars({ "--d": ".15s" })}>
+            {profile.role}
+          </p>
+          <p className="ht-line rv" style={vars({ "--d": ".2s" })}>
+            {hero.headline.text} <em>{hero.headline.accent}</em>
+          </p>
+          <p className="lead rv" style={vars({ "--d": ".25s" })}>
             {hero.pitch}
           </p>
           <div className="cta rv" style={vars({ "--d": ".3s" })}>

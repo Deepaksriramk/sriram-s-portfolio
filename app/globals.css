@@ -217,9 +217,33 @@ h2 {
   background: #1fa971;
   box-shadow: 0 0 0 0.25rem #1fa97133;
 }
+/* Name, role and tagline, laid out like the share card (scripts/og.mjs). The name is sized from
+   its column so it always stays on one line. */
+.ht {
+  container-type: inline-size;
+}
 .hero h1 {
-  font-size: clamp(2.8rem, 8vw, 5.6rem);
+  font:
+    400 min(6.5rem, 15.2cqi)/0.95 var(--font-anton),
+    Impact,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin: 1.2rem 0 0;
+}
+.ht-role {
+  font-size: clamp(1.15rem, 2.4vw, 1.75rem);
+  line-height: 1.3;
+  color: var(--mute);
   margin: 0.9rem 0 0;
+}
+.ht-line {
+  font-weight: 800;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 1.5rem 0 0;
 }
 .hero em,
 .big em {
@@ -380,13 +404,21 @@ h2 {
 .mm {
   margin-top: 2.4rem;
 }
+/* Smaller than the approved full-width map, at the owner's request: centred, and sized from the
+   window height so the heading and the whole map fit on one screen. */
 .sv {
   display: none;
-  width: 100%;
+  width: clamp(540px, (100svh - 19rem) * 4 / 3, 760px);
+  max-width: 100%;
+  margin-inline: auto;
   height: auto;
   overflow: visible;
 }
 @media (min-width: 760px) {
+  /* Land past most of the section's top padding, so the heading and whole map are in view. */
+  #skills {
+    scroll-margin-top: calc(2.5rem - clamp(4rem, 9vw, 7rem));
+  }
   .sv {
     display: block;
   }
@@ -975,6 +1007,11 @@ dialog.cmdk[open] {
   --glow: #7c3aed73;
   --glow-2: #4c1d9540;
 }
+/* The light below is wider than the photo: cut it at the window edge so the page can't scroll
+   sideways. */
+#home {
+  overflow-x: clip;
+}
 /* Soft purple light behind the cut-out photo, fading into the page with no edge. */
 .hero-photo::before {
   content: "";
@@ -1023,15 +1060,14 @@ html[data-intro="play"] body {
 
 /* ===== Phase 5: case study pages, resume page, 404 (same tokens and type) ===== */
 
-/* Entrance for content that is on screen when a page opens: the same fade and rise as .rv,
-   but a CSS animation that starts with the first paint instead of waiting for JavaScript
-   (so the page's largest element appears at once). Reduced motion removes it (see above). */
+/* Entrance for content that is on screen when a page opens: the same rise as .rv, but a
+   CSS animation that starts with the first paint instead of waiting for JavaScript, and with no
+   fade, so the text is readable at once. Reduced motion removes it (see above). */
 .ld {
   animation: ld 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both;
 }
 @keyframes ld {
   from {
-    opacity: 0;
     transform: translateY(1.4rem);
   }
 }

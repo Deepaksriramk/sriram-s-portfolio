@@ -104,7 +104,10 @@ h1 { margin-top: 14px; font: 400 96px/0.95 Anton, sans-serif; text-transform: up
 <div class="bar"></div>
 </body></html>`;
 
-const jobs = [{ name: "default", html: defaultHtml }, ...STUDIES.map((s) => ({ name: s.slug, html: studyHtml(s) }))];
+const jobs = [
+  { name: "default", html: defaultHtml },
+  ...STUDIES.map((s) => ({ name: s.slug, html: studyHtml(s) })),
+];
 const browser = await chromium.launch({ channel: process.platform === "win32" ? "msedge" : undefined });
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

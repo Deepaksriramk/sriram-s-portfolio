@@ -18,7 +18,9 @@ module.exports = {
       settings: { chromeFlags: "--headless=new --no-first-run" },
     },
     assert: {
-      // The brief: 95 or higher in all four categories, on mobile.
+      // The brief: 95 or higher in all four categories, on mobile. Judged on the middle run of
+      // each page (the default takes the best one).
+      aggregationMethod: "median",
       assertions: {
         "categories:performance": ["error", { minScore: 0.95 }],
         "categories:accessibility": ["error", { minScore: 0.95 }],

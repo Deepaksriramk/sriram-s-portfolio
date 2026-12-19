@@ -2,14 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { contact, profile } from "@/content/profile";
-import { looksLikeBot, mailtoHref, sendMessage } from "@/lib/contact";
-import { CONTACT_LIMITS, type ContactInput, validateContact } from "@/lib/validators";
+import { CONTACT_LIMITS, looksLikeBot, mailtoHref, sendMessage } from "@/lib/contact";
+import type { ContactInput } from "@/lib/validators";
 
 type Field = keyof ContactInput;
 type Status = "idle" | "sending" | "sent" | "error" | "mailto";
 
 const t = contact.form;
 const KEY = process.env.NEXT_PUBLIC_FORM_KEY ?? "";
+
+// The validator (zod, about 24KB) loads when someone first uses the form, not with the page.
+const loadValidators = () => import("@/lib/validators");
+
 const FIELDS: Field[] = ["name", "email", "message"];
 
 /**
@@ -23,6 +27,7 @@ export function ContactForm() {
   const [touched, setTouched] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [mailto, setMailto] = useState("");
+  const validate = useRef<Awaited<ReturnType<typeof loadValidators>>["validateContact"] | null>(null);
   const startedAt = useRef(0);
   const honeypot = useRef<HTMLInputElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -37,8 +42,8 @@ export function ContactForm() {
     const next = { ...values, [field]: value };
     setValues(next);
     // After the first submit attempt, errors update as the visitor types.
-    if (touched) {
-      const result = validateContact(next, t.errors);
+    if (touched && validate.current) {
+      const result = validate.current(next, t.errors);
       setErrors(result.ok ? {} : result.errors);
     }
     if (status === "sent" || status === "error" || status === "mailto") setStatus("idle");
@@ -48,7 +53,14 @@ export function ContactForm() {
     e.preventDefault();
     if (status === "sending") return;
     setTouched(true);
-    const result = validateContact(values, t.errors);
+    try {
+      validate.current ??= (await loadValidators()).validateContact;
+    } catch {
+      // Offline, or an old page after a new deploy: offer the email link instead.
+      setStatus("error");
+      return;
+    }
+    const result = validate.current(values, t.errors);
     if (!result.ok) {
       setErrors(result.errors);
       const first = FIELDS.find((f) => result.errors[f]);
@@ -96,7 +108,13 @@ export function ContactForm() {
     ) : null;
 
   return (
-    <form className="cf rv" noValidate onSubmit={onSubmit} aria-labelledby="cf-title">
+    <form
+      className="cf rv"
+      noValidate
+      onSubmit={onSubmit}
+      onFocus={() => void loadValidators().catch(() => {})}
+      aria-labelledby="cf-title"
+    >
       <h3 id="cf-title" className="mo">
         {t.heading}
       </h3>

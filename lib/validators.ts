@@ -1,10 +1,5 @@
 import { z } from "zod";
-
-/** Limits from the brief (section 10). */
-export const CONTACT_LIMITS = {
-  name: { min: 2, max: 80 },
-  message: { min: 10, max: 2000 },
-} as const;
+import { CONTACT_LIMITS } from "./contact";
 
 export type ContactErrors = { name: string; email: string; message: string };
 

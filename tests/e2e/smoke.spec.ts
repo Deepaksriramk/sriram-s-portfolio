@@ -32,7 +32,9 @@ test.describe("reduced motion", () => {
 test("home page: hero, project dialog, palette, theme and skills map", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("seen", "1"));
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("I build apps that ship.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Deepaksriram K");
+  await expect(page.locator(".ht-role")).toHaveText("Full stack and mobile developer");
+  await expect(page.locator(".ht-line")).toHaveText("I build apps that ship.");
   await expect(page.getByRole("img", { name: /Deepaksriram K/ })).toBeVisible();
 
   // Vinaa is a plain card; the other three open the quick view.
@@ -220,8 +222,12 @@ test.describe("SEO, security and accessibility basics", () => {
     const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
     expect(ld).toMatchObject({ "@type": "Person", name: "Deepaksriram K" });
     expect(ld.sameAs).toContain("https://github.com/Deepaksriramk");
-    await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="icon"][type="image/png"]')).toHaveCount(1);
     await expect(page.locator('link[rel="manifest"]')).toHaveCount(1);
+    const fonts = page.locator('link[rel="preload"][as="font"]');
+    await expect(fonts).toHaveCount(3);
+    for (const link of await fonts.all())
+      expect((await page.request.get((await link.getAttribute("href")) ?? "")).status()).toBe(200);
   });
 
   test("sitemap, robots, manifest and icons are served", async ({ request }) => {
@@ -232,7 +238,54 @@ test.describe("SEO, security and accessibility basics", () => {
     expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap:");
     const manifest = await (await request.get("/manifest.webmanifest")).json();
     expect(manifest.icons).toHaveLength(3);
-    for (const p of ["/favicon.ico", "/icons/icon-512.png", "/og/default.png", "/og/igen.png"])
+    for (const p of [
+      "/favicon.ico",
+      "/apple-icon.png",
+      "/icons/icon-192.png",
+      "/icons/icon-512.png",
+      "/og/default.png",
+      "/og/igen.png",
+    ])
       expect((await request.get(p)).status(), p).toBe(200);
   });
+});
+
+test("no page scrolls sideways, from 320 to 1920px", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of ["/", "/work/saai-clinic", "/resume", "/missing"]) {
+    await page.goto(path);
+    for (const width of [320, 390, 480, 760, 900, 1100, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const extra = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(extra, `${path} at ${width}px`).toBe(0);
+    }
+  }
+});
+
+test("the Skills link shows the whole map on a laptop screen", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const size of [
+    { width: 1280, height: 720 },
+    { width: 1366, height: 768 },
+    { width: 1826, height: 900 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto("/resume");
+    await page.goto("/#skills");
+    // The highest label clears the fixed header and the lowest one clears the window's bottom edge.
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const boxes = [...document.querySelectorAll(".sv text")].map((t) => t.getBoundingClientRect());
+          const header = document.querySelector(".hd")!.getBoundingClientRect().bottom;
+          return (
+            Math.min(...boxes.map((b) => b.top)) > header &&
+            Math.max(...boxes.map((b) => b.bottom)) < innerHeight
+          );
+        }),
+      )
+      .toBe(true);
+  }
 });

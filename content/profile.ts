@@ -35,8 +35,8 @@ export const profile = {
 
 export const hero = {
   headline: { text: "I build apps that", accent: "ship." } satisfies AccentText,
-  pitch:
-    "Full stack and mobile developer. Two apps live on Google Play, built with React, Node.js and PostgreSQL.",
+  // The role is shown on its own line under the name (profile.role).
+  pitch: "Two apps live on Google Play, built with React, Node.js and PostgreSQL.",
   primaryCta: { label: "View my work", href: "#work" },
   secondaryCta: { label: "Get in touch", href: "#contact" },
   stats: [

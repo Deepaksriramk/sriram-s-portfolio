@@ -20,7 +20,6 @@ export function Portrait() {
           alt={photo.alt}
           width={photo.width}
           height={photo.height}
-          fetchPriority="high"
           decoding="async"
         />
       </picture>

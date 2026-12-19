@@ -1,5 +1,11 @@
 import type { ContactInput } from "./validators";
 
+/** Limits from the brief (section 10). Kept here so the form can use them without loading zod. */
+export const CONTACT_LIMITS = {
+  name: { min: 2, max: 80 },
+  message: { min: 10, max: 2000 },
+} as const;
+
 export const WEB3FORMS_URL = "https://api.web3forms.com/submit";
 
 /** Anything faster than this from page load to submit is treated as a bot. */

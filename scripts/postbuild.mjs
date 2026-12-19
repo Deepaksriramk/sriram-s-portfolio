@@ -1,6 +1,8 @@
 // Runs after `next build` (npm "postbuild"):
 //  1. Adds a strict Content-Security-Policy <meta> to every page, listing the SHA-256 hash of
 //     each inline script on that page, so no other inline script can run.
+//     Also preloads the site's fonts on every page. next/font normally does this, but its font
+//     list comes out empty in this project, so text waited for the stylesheet first.
 //  2. Writes out/_headers (security headers for Cloudflare Pages and Netlify).
 //  3. Writes out/robots.txt and out/sitemap.xml (every page that was built, except 404s).
 //     Not app/robots.ts or app/sitemap.ts: Next's metadata loader breaks on the apostrophe
@@ -23,6 +25,15 @@ function* htmlFiles(dir) {
   }
 }
 
+// next/font marks the files it wants preloaded with ".p.".
+const fonts = readdirSync(join(OUT, "_next/static/media")).filter((f) => f.endsWith(".p.woff2"));
+if (!fonts.length) throw new Error("no .p.woff2 fonts found in out/_next/static/media to preload");
+const preloads = fonts
+  .map(
+    (f) => `<link rel="preload" as="font" type="font/woff2" crossorigin="" href="/_next/static/media/${f}"/>`,
+  )
+  .join("");
+
 let pages = 0;
 for (const file of htmlFiles(OUT)) {
   let html = readFileSync(file, "utf8");
@@ -34,7 +45,7 @@ for (const file of htmlFiles(OUT)) {
   }
   if (!html.includes(CHARSET)) throw new Error(`${file}: no ${CHARSET} to anchor the CSP meta tag`);
   const meta = `<meta http-equiv="Content-Security-Policy" content="${scriptPolicy([...hashes])}"/>`;
-  html = html.replace(CHARSET, `${CHARSET}${meta}`);
+  html = html.replace(CHARSET, `${CHARSET}${meta}${html.includes('as="font"') ? "" : preloads}`);
   writeFileSync(file, html);
   pages++;
 }
@@ -43,7 +54,13 @@ writeFileSync(join(OUT, "_headers"), headersFile());
 // Same fallback as content/site.ts.
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const urls = [...htmlFiles(OUT)]
-  .map((f) => f.slice(OUT.length).replace(/\\/g, "/").replace(/\.html$/, "").replace(/\/index$/, "/"))
+  .map((f) =>
+    f
+      .slice(OUT.length)
+      .replace(/\\/g, "/")
+      .replace(/\.html$/, "")
+      .replace(/\/index$/, "/"),
+  )
   .filter((p) => !/^\/(404|_not-found)/.test(p))
   .sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b)));
 const lastmod = new Date().toISOString().slice(0, 10);
@@ -57,7 +74,7 @@ const sitemap = [
 writeFileSync(join(OUT, "sitemap.xml"), sitemap);
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(
-  `postbuild: script hashes added to ${pages} pages; wrote _headers, robots.txt, sitemap.xml (${urls.join(", ")})`,
+  `postbuild: script hashes and ${fonts.length} font preloads added to ${pages} pages; wrote _headers, robots.txt, sitemap.xml (${urls.join(", ")})`,
 );
 
 if (!process.env.NEXT_PUBLIC_SITE_URL) {

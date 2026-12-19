@@ -90,8 +90,10 @@ export default async function CaseStudyPage({ params }: Params) {
     project.links.github && { label: t.links.github, href: project.links.github },
   ].filter((l): l is { label: string; href: string } => Boolean(l));
 
+  // "At a glance" is on screen when the page opens, so like the header it must not wait for
+  // JavaScript (.ld). Everything below it reveals on scroll (.rv).
   const heading = (id: keyof typeof s, draft = false) => (
-    <h2 id={`${id}-h`} className="rv">
+    <h2 id={`${id}-h`} className={id === "glance" ? "ld" : "rv"}>
       {s[id]}
       <DraftTag show={draft} label={t.draftTag} />
     </h2>
@@ -134,7 +136,7 @@ export default async function CaseStudyPage({ params }: Params) {
           <div className="cs-body">
             <section id="glance" className="cs-s" aria-labelledby="glance-h">
               {heading("glance")}
-              <dl className="cs-glance rv">
+              <dl className="cs-glance ld">
                 <div>
                   <dt>{t.glance.role}</dt>
                   <dd>{study.glance.role}</dd>
