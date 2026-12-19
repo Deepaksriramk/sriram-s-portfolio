@@ -316,13 +316,19 @@ test.describe("motion", () => {
   }) => {
     await page.goto("/");
     const card = page.locator("button.pc", { hasText: "SAAI Clinic" });
+    await card.scrollIntoViewIfNeeded();
+    await card.click({ trial: true });
+    const before = await page.evaluate(() => scrollY);
     await card.click();
     await expect(page.locator("#dlg")).toBeVisible();
     await landed(page, ".dh");
+    // Centred over the page, which has not moved.
+    await expect(page.locator(".dh")).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => scrollY)).toBe(before);
     expect(await moves(page)).toBe(1);
 
     // Closing sends it back to the card, which gets the focus back.
-    await page.keyboard.press("Escape");
+    await page.locator("#dlg .x").click();
     await expect(page.locator("#dlg")).toBeHidden();
     await expect(card).toBeFocused();
     await expect(page.locator("body")).not.toHaveClass(/\bns\b/);
@@ -351,6 +357,34 @@ test.describe("motion", () => {
     await landed(page);
     await expect(page.locator("#work")).toBeInViewport();
     expect(await moves(page)).toBe(5);
+  });
+
+  test("every link preload finds its route data", async ({ page }) => {
+    const missing: string[] = [];
+    page.on("response", (r) => {
+      if (r.status() >= 400) missing.push(r.url());
+    });
+    await page.goto("/work/igen");
+    await page.locator(".cs-pn").scrollIntoViewIfNeeded();
+    await page.waitForLoadState("networkidle");
+    await page.goto("/");
+    await page.locator("#skills").scrollIntoViewIfNeeded();
+    await page.waitForLoadState("networkidle");
+    expect(missing).toEqual([]);
+  });
+
+  test("scene markers, name and poster tilt", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1, name: "Deepaksriram K" })).toBeVisible();
+    await expect(page.locator("h1 span").last()).toHaveCSS("opacity", "1");
+    // Numbers come from CSS; the home screen is scene 01.
+    const marker = await page
+      .locator("#work [data-scene]")
+      .evaluate((p) => getComputedStyle(p, "::before").content);
+    expect(marker).toContain("Scene");
+    const card = page.locator("button.pc").first();
+    await card.hover({ position: { x: 20, y: 30 } });
+    await expect(card).toHaveAttribute("style", /--ry: ?-/);
   });
 
   test("the trains set off on scroll, and project stops open their case study", async ({ page }) => {

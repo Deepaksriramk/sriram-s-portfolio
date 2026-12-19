@@ -3,13 +3,16 @@
 //     each inline script on that page, so no other inline script can run.
 //     Also preloads the site's fonts on every page. next/font normally does this, but its font
 //     list comes out empty in this project, so text waited for the stylesheet first.
+//     Also fixes the names of the route data files: on Windows, Next writes them into folders
+//     (__next.work/$d$slug/__PAGE__.txt) but the browser asks for one flat name
+//     (__next.work.$d$slug.__PAGE__.txt), so every link preload was a 404.
 //  2. Writes out/_headers (security headers for Cloudflare Pages and Netlify).
 //  3. Writes out/robots.txt and out/sitemap.xml (every page that was built, except 404s).
 //     Not app/robots.ts or app/sitemap.ts: Next's metadata loader breaks on the apostrophe
 //     in this project's folder name.
 //  4. Warns when NEXT_PUBLIC_SITE_URL is not set (canonical URLs and the sitemap need it).
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { headersFile, scriptPolicy } from "./security-headers.mjs";
 
@@ -24,6 +27,30 @@ function* htmlFiles(dir) {
     else if (name.endsWith(".html")) yield p;
   }
 }
+
+function* files(dir, prefix = "") {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) yield* files(p, `${prefix}${name}.`);
+    else yield [p, prefix + name];
+  }
+}
+let flattened = 0;
+(function flatten(dir) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (name === "_next" || !statSync(p).isDirectory()) continue;
+    if (!name.startsWith("__next.")) {
+      flatten(p);
+      continue;
+    }
+    for (const [from, flat] of files(p, `${name}.`)) {
+      renameSync(from, join(dir, flat));
+      flattened++;
+    }
+    rmSync(p, { recursive: true });
+  }
+})(OUT);
 
 // next/font marks the files it wants preloaded with ".p.".
 const fonts = readdirSync(join(OUT, "_next/static/media")).filter((f) => f.endsWith(".p.woff2"));
@@ -74,7 +101,7 @@ const sitemap = [
 writeFileSync(join(OUT, "sitemap.xml"), sitemap);
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(
-  `postbuild: script hashes and ${fonts.length} font preloads added to ${pages} pages; wrote _headers, robots.txt, sitemap.xml (${urls.join(", ")})`,
+  `postbuild: script hashes and ${fonts.length} font preloads added to ${pages} pages; ${flattened} route data files renamed; wrote _headers, robots.txt, sitemap.xml (${urls.join(", ")})`,
 );
 
 if (!process.env.NEXT_PUBLIC_SITE_URL) {

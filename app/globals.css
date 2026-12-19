@@ -657,6 +657,7 @@ dialog[open] {
   color: #fff;
   font-size: 1.3rem;
   cursor: pointer;
+  z-index: 1; /* above the poster text, which covered it */
 }
 .db {
   padding: 1.4rem 1.6rem 1.8rem;
@@ -972,6 +973,68 @@ main:focus {
   text-decoration: underline;
 }
 
+/* Scene markers: "Scene 02: Work". Numbered by CSS, so hidden sections never leave a gap. */
+main {
+  counter-reset: scene;
+}
+main > section {
+  counter-increment: scene;
+}
+[data-scene]::before {
+  content: attr(data-scene) " " counter(scene, decimal-leading-zero) ": ";
+  color: var(--ai);
+}
+
+/* Name reveal: the letters rise one by one, instead of the name fading in as a whole. */
+.hero h1.rv {
+  opacity: 1;
+  transform: none;
+}
+.hero h1 span {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--d) + var(--i) * 0.03s);
+}
+.hero h1.in span {
+  opacity: 1;
+  transform: none;
+}
+
+/* Poster tilt: only with a mouse, and not under reduced motion. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pgrid button.pc:hover {
+    transform: perspective(50rem) translateY(-0.5rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+}
+/* The purple light behind the photo drifts slowly. Moves as one finished picture, so the
+   blur is never redrawn; waits for the intro. */
+.hero-photo::before {
+  animation: drift 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+html[data-intro="play"] .hero-photo::before {
+  animation-play-state: paused;
+}
+@keyframes drift {
+  from {
+    transform: translate(-4%, 2%);
+  }
+  to {
+    transform: translate(5%, -3%) scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 span {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Poster transition (lib/poster.ts): a copy of the poster travels above the page and any open
    dialog, while a veil softens the change of page. */
 .fly {
@@ -994,6 +1057,19 @@ main:focus {
   transform-origin: 0 0;
   will-change: transform, opacity;
 }
+/* Amber and green darken on the way, like the headers they land on (or start from). */
+.fly-p.c3::before,
+.fly-p.c4::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(#0008, #0004);
+  animation: pf 0.4s ease both;
+}
+.fly-p.dark::before {
+  animation: none;
+}
 .fly-v {
   position: fixed;
   inset: 0;
@@ -1002,13 +1078,22 @@ main:focus {
   pointer-events: none;
 }
 /* Quick view: the panel fades in under the poster, then its text rises. */
-dialog.fl[open] {
+dialog.glide[open] {
   animation: pf 0.25s ease;
 }
-dialog.fl[open]::backdrop {
-  animation: pf 0.3s ease;
+/* The blur waits until the poster has landed: the first blur after a page load makes the
+   graphics card pause, which would show in the middle of the move. */
+dialog.glide[open]::backdrop {
+  animation:
+    pf 0.3s ease,
+    blur-in 0.3s ease 0.62s backwards;
 }
-dialog.fl .db {
+@keyframes blur-in {
+  from {
+    backdrop-filter: none;
+  }
+}
+dialog.glide .db {
   animation: db 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s both;
 }
 @keyframes db {
@@ -1017,8 +1102,8 @@ dialog.fl .db {
     transform: translateY(1rem);
   }
 }
-dialog.bye[open],
-dialog.bye[open]::backdrop {
+dialog.closing[open],
+dialog.closing[open]::backdrop {
   animation: bye 0.2s ease both;
 }
 @keyframes bye {

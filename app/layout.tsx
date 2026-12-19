@@ -61,7 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <noscript>
           <style>
             {
-              ".rv,.sv .pp{opacity:1!important;transform:none!important}.sv .tx{opacity:1!important}.sv .ln{stroke-dashoffset:0!important}.cr{height:auto!important;-webkit-mask:none!important;mask:none!important}.cr dl{animation:none!important}.cr-btn{display:none}"
+              ".rv,.hero h1 span,.sv .pp{opacity:1!important;transform:none!important}.sv .tx{opacity:1!important}.sv .ln{stroke-dashoffset:0!important}.cr{height:auto!important;-webkit-mask:none!important;mask:none!important}.cr dl{animation:none!important}.cr-btn{display:none}"
             }
           </style>
         </noscript>

@@ -16,6 +16,8 @@ export const site = {
   skipLink: "Skip to content",
   themeToggleLabel: "Toggle theme",
   menuLabel: "Menu",
+  /** Before each section label on the home page, with its number: "Scene 02: Work". */
+  sceneLabel: "Scene",
   palette: {
     buttonLabel: "Search (Ctrl+K or ⌘K)",
     title: "Search the site",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
 import type { Project } from "@/content/types";
 import { canFly, movePoster } from "@/lib/poster";
@@ -18,6 +18,15 @@ type Labels = {
     fullCaseStudy: string;
   };
 };
+
+/** The poster under the mouse leans towards it (CSS, .pgrid .pc:hover). */
+function tilt(e: PointerEvent<HTMLElement>) {
+  const card = (e.target as Element).closest<HTMLElement>("button.pc");
+  if (!card || e.pointerType !== "mouse") return;
+  const { left, top, width, height } = card.getBoundingClientRect();
+  card.style.setProperty("--ry", `${(((e.clientX - left) / width - 0.5) * 10).toFixed(1)}deg`);
+  card.style.setProperty("--rx", `${((0.5 - (e.clientY - top) / height) * 8).toFixed(1)}deg`);
+}
 
 /**
  * Poster grid plus the quick-view dialog from Appendix A. The clicked poster grows into the
@@ -44,8 +53,8 @@ export function WorkGrid({ projects, labels }: { projects: Project[]; labels: La
   const openCard = (p: Project, clicked: HTMLElement) => {
     card.current = clicked;
     const fly = canFly();
-    dialog.current?.classList.remove("bye");
-    dialog.current?.classList.toggle("fl", fly);
+    dialog.current?.classList.remove("closing");
+    dialog.current?.classList.toggle("glide", fly);
     // Rendered and open before the next line, so the poster knows where to land.
     flushSync(() => setOpen(p));
     const to = poster.current;
@@ -56,13 +65,13 @@ export function WorkGrid({ projects, labels }: { projects: Project[]; labels: La
   const close = () => {
     const dl = dialog.current;
     const from = poster.current;
-    if (!dl?.open || dl.classList.contains("bye")) return;
+    if (!dl?.open || dl.classList.contains("closing")) return;
     if (!open || !from || !card.current || !canFly()) {
       dl.close();
       return;
     }
     movePoster(from, open.poster, card.current, false);
-    dl.classList.add("bye");
+    dl.classList.add("closing");
     void Promise.allSettled(dl.getAnimations({ subtree: true }).map((a) => a.finished)).then(() =>
       dl.close(),
     );
@@ -73,7 +82,7 @@ export function WorkGrid({ projects, labels }: { projects: Project[]; labels: La
 
   return (
     <>
-      <div className="pgrid">
+      <div className="pgrid" onPointerMove={tilt}>
         {projects.map((p, i) => (
           <ProjectCard key={p.slug} project={p} index={i} cta={labels.cardCta} onOpen={openCard} />
         ))}
@@ -133,7 +142,7 @@ export function WorkGrid({ projects, labels }: { projects: Project[]; labels: La
                   href={`/work/${open.slug}`}
                   poster={open.poster}
                   from={poster}
-                  onLeave={() => dialog.current?.classList.add("bye")}
+                  onLeave={() => dialog.current?.classList.add("closing")}
                 >
                   {t.fullCaseStudy}
                 </PosterLink>

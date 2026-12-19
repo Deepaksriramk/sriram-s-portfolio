@@ -17,6 +17,8 @@ export const canFly = () =>
   !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const boxOf = (el: Element): Box => el.getBoundingClientRect();
+/** The quick view header already has the dark wash of amber and green posters. */
+const look = (from: Element, poster: string) => (from.matches(".dh") ? `${poster} dark` : poster);
 
 /** Everything the current move added to the page, so a new move can replace it at once. */
 let cleanup: (() => void)[] = [];
@@ -32,6 +34,14 @@ function add(className: string) {
   el.setAttribute("aria-hidden", "true");
   cleanup.push(() => el.remove());
   return el;
+}
+
+/** The move is over with this animation. Cancelled by a newer move, which must not be cleaned up. */
+function finishWith(a: Animation) {
+  a.onfinish = reset;
+  cleanup.push(() => {
+    a.onfinish = null;
+  });
 }
 
 /** Put a copy of the poster over the page and over any open dialog. */
@@ -68,20 +78,21 @@ function land({ copy, from }: ReturnType<typeof lift>, target: HTMLElement, hide
     cleanup.push(() => wait.cancel());
   }
   const end = copy.animate({ opacity: [1, 0] }, { duration: 240, delay: LAND, easing: "ease", fill: "both" });
-  end.onfinish = reset;
+  finishWith(end);
 }
 
 /** Between two places on this page. target is read after the change, when it is in place. */
 export function movePoster(from: Element, poster: string, target: HTMLElement, hide = true) {
   const box = boxOf(from);
   reset();
-  land(lift(box, poster), target, hide);
+  land(lift(box, look(from, poster)), target, hide);
 }
 
 /* ----- To another page: cover the old one, change page, then land on the new one. ----- */
 
 type Leaving = { veil: HTMLElement; flight: ReturnType<typeof lift> | null };
 let leaving: Leaving | null = null;
+let latest = 0;
 
 export async function leavePage(from: Element | null, poster: string | undefined, go: () => void) {
   const box = from && boxOf(from);
@@ -89,13 +100,16 @@ export async function leavePage(from: Element | null, poster: string | undefined
   // Below the site header, which stays in place.
   const veil = add("fly-v");
   document.body.append(veil);
-  const flight = box && poster ? lift(box, poster) : null;
+  const flight = from && box && poster ? lift(box, look(from, poster)) : null;
   const mine = (leaving = { veil, flight });
+  const id = ++latest;
   // If the new page never arrives, don't leave the old one covered.
   const timer = setTimeout(() => leaving === mine && reset(), 10_000);
   cleanup.push(() => clearTimeout(timer));
-  await veil.animate({ opacity: [0, 1] }, { duration: VEIL, easing: "ease-out", fill: "both" }).finished;
-  if (leaving === mine) go();
+  veil.animate({ opacity: [0, 1] }, { duration: VEIL, easing: "ease-out", fill: "both" });
+  // A timer, not the animation's end: the click must lead somewhere whatever happens to the veil.
+  await new Promise((done) => setTimeout(done, VEIL));
+  if (latest === id) go();
 }
 
 /** The new page is in place (after its scroll position is set). */
@@ -106,5 +120,5 @@ export function arrive() {
   const clear = veil.animate({ opacity: [1, 0] }, { duration: 380, easing: "ease", fill: "both" });
   const target = document.querySelector<HTMLElement>("[data-poster]");
   if (flight && target) land(flight, target, true);
-  else clear.onfinish = reset;
+  else finishWith(clear);
 }

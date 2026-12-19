@@ -12,8 +12,13 @@ export function Hero() {
             <i />
             {profile.status}
           </span>
-          <h1 className="rv" style={vars({ "--d": ".1s" })}>
-            {profile.name}
+          {/* The letters rise one after another once the intro ends (CSS, .hero h1 span). */}
+          <h1 className="rv" style={vars({ "--d": ".1s" })} aria-label={profile.name}>
+            {[...profile.name].map((letter, i) => (
+              <span key={i} style={vars({ "--i": String(i) })} aria-hidden="true">
+                {letter}
+              </span>
+            ))}
           </h1>
           <p className="ht-role rv" style={vars({ "--d": ".15s" })}>
             {profile.role}
