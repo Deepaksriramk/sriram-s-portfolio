@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { NavItem } from "@/content/types";
 import { CommandPalette } from "./CommandPalette";
@@ -16,6 +17,7 @@ type Props = {
 const MOBILE = "(max-width: 759px)";
 
 export function Header({ name, nav, themeToggleLabel, menuLabel }: Props) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [mobile, setMobile] = useState(false);
@@ -29,7 +31,8 @@ export function Header({ name, nav, themeToggleLabel, menuLabel }: Props) {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  // Keep the active-section highlight in sync with the current scroll position.
+  // Keep the active-section highlight in sync with the current scroll position. Sections exist
+  // only on the home page, so look them up again after every page change.
   useEffect(() => {
     const sections = nav.map((n) => document.getElementById(n.section));
     const onScroll = () => {
@@ -42,7 +45,7 @@ export function Header({ name, nav, themeToggleLabel, menuLabel }: Props) {
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
     return () => removeEventListener("scroll", onScroll);
-  }, [nav]);
+  }, [nav, pathname]);
 
   useEffect(() => {
     if (!open) return;

@@ -289,3 +289,130 @@ test("the Skills link shows the whole map on a laptop screen", async ({ page }) 
       .toBe(true);
   }
 });
+
+test.describe("motion", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      sessionStorage.setItem("seen", "1");
+      // Count the posters that travel.
+      const w = window as unknown as { __moves: number };
+      w.__moves = 0;
+      new MutationObserver((list) => {
+        for (const m of list)
+          for (const n of m.addedNodes) if (n instanceof HTMLElement && n.className === "fly") w.__moves++;
+      }).observe(document, { childList: true, subtree: true });
+    });
+  });
+  const moves = (page: import("@playwright/test").Page) =>
+    page.evaluate(() => (window as unknown as { __moves: number }).__moves);
+  /** The poster has landed: nothing is left over the page, and the real header shows. */
+  const landed = async (page: import("@playwright/test").Page, header?: string) => {
+    await expect(page.locator(".fly, .fly-v")).toHaveCount(0);
+    if (header) await expect(page.locator(header)).toHaveCSS("opacity", "1");
+  };
+
+  test("the poster travels to the quick view, back, to the case study and the next project", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const card = page.locator("button.pc", { hasText: "SAAI Clinic" });
+    await card.click();
+    await expect(page.locator("#dlg")).toBeVisible();
+    await landed(page, ".dh");
+    expect(await moves(page)).toBe(1);
+
+    // Closing sends it back to the card, which gets the focus back.
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#dlg")).toBeHidden();
+    await expect(card).toBeFocused();
+    await expect(page.locator("body")).not.toHaveClass(/\bns\b/);
+    await landed(page);
+    expect(await moves(page)).toBe(2);
+
+    // Opening again and leaving at once works too.
+    await card.click();
+    await page.getByRole("link", { name: /full case study/ }).click();
+    await expect(page).toHaveURL(/\/work\/saai-clinic$/);
+    await landed(page, ".cs-hero");
+    expect(await moves(page)).toBe(4);
+    await expect(page.locator("body")).not.toHaveClass(/\bns\b/);
+
+    await page.getByRole("link", { name: /Next project/ }).click();
+    await expect(page).toHaveURL(/\/work\/igen$/);
+    await landed(page, ".cs-hero");
+    expect(await moves(page)).toBe(5);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    // No home page section stays highlighted in the menu on another page.
+    await expect(page.locator("#nav a.on")).toHaveCount(0);
+
+    // No poster to carry on the way back: the pages just fade.
+    await page.getByRole("link", { name: /All work/ }).click();
+    await expect(page).toHaveURL(/\/#work$/);
+    await landed(page);
+    await expect(page.locator("#work")).toBeInViewport();
+    expect(await moves(page)).toBe(5);
+  });
+
+  test("the trains set off on scroll, and project stops open their case study", async ({ page }) => {
+    await page.goto("/");
+    const map = page.locator("svg.sv");
+    await expect(map).not.toHaveClass(/\bride\b/);
+    await map.scrollIntoViewIfNeeded();
+    await expect(map).toHaveClass(/\bride\b/);
+    // The first train is moving along its line.
+    const x = () =>
+      page
+        .locator(".sv .tr")
+        .first()
+        .evaluate((t: SVGCircleElement) => t.getBoundingClientRect().x);
+    const before = await x();
+    await expect.poll(x).not.toBe(before);
+    // Three stops are links. Vinaa has no case study, so it is not one of them.
+    await expect(page.locator(".sv a")).toHaveCount(3);
+    await expect(page.locator(".sv a", { hasText: "Vinaa" })).toHaveCount(0);
+    // Both the stop and its name can be clicked, on every linked stop. (Not the middle of the
+    // link's box: names are slanted, so that point is empty map.)
+    const stop = (name: string) => page.getByRole("link", { name: `${name}: open case study` });
+    for (const name of ["iGEN", "SAAI Clinic", "Waste Detection"]) {
+      await stop(name).locator(".pp").click({ trial: true });
+      await stop(name).locator("text").click({ trial: true });
+    }
+    await stop("SAAI Clinic").locator(".pp").click();
+    await expect(page).toHaveURL(/\/work\/saai-clinic$/);
+    await page.goBack();
+    await stop("iGEN").locator("text").click();
+    await expect(page).toHaveURL(/\/work\/igen$/);
+  });
+
+  test("the end credits roll in view and can be paused", async ({ page }) => {
+    await page.goto("/");
+    const credits = page.locator(".cr");
+    await expect(credits).toHaveAttribute("data-state", "idle");
+    await credits.scrollIntoViewIfNeeded();
+    await expect(credits).toHaveAttribute("data-state", "playing");
+    await page.getByRole("button", { name: "Pause credits" }).click();
+    await expect(credits).toHaveAttribute("data-state", "paused");
+    await page.getByRole("button", { name: "Play credits" }).click();
+    // Jump to the end: they rest there, and can be replayed.
+    await page.locator(".cr dl").evaluate((dl) => dl.getAnimations()[0]!.finish());
+    await page.getByRole("button", { name: "Replay credits" }).click();
+    await expect(credits).toHaveAttribute("data-state", "playing");
+  });
+
+  test.describe("reduced motion", () => {
+    test.use({ reducedMotion: "reduce" });
+    test("shows everything without animating", async ({ page }) => {
+      await page.goto("/");
+      await page.locator("button.pc", { hasText: "SAAI Clinic" }).click();
+      await expect(page.locator("#dlg")).toBeVisible();
+      expect(await moves(page)).toBe(0);
+      await page.keyboard.press("Escape");
+      await page.locator("svg.sv").scrollIntoViewIfNeeded();
+      await expect(page.locator(".sv .tr").first()).toBeHidden();
+      await page.locator(".cr").scrollIntoViewIfNeeded();
+      for (const text of ["Deepaksriram K", "An internship"])
+        await expect(page.locator(".cr").getByText(text)).toBeVisible();
+      await expect(page.locator(".cr-btn")).toBeHidden();
+    });
+  });
+});

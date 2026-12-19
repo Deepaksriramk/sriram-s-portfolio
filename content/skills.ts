@@ -2,6 +2,8 @@ import type { Interchange, SectionCopy, SkillLine } from "./types";
 
 export const skillsSection: SectionCopy & {
   mapLabel: string;
+  mapHint: string;
+  openLabel: string;
   terminus: string;
   mobileSummary: string;
   usedInLabel: string;
@@ -11,6 +13,9 @@ export const skillsSection: SectionCopy & {
   heading: "Skills are lines.",
   lead: "Projects are the interchanges where they meet.",
   mapLabel: "Metro map of skills converging on open to internships",
+  mapHint: "Pick a project stop to open its case study.",
+  // Screen-reader label for a project stop, e.g. "iGEN: open case study".
+  openLabel: "open case study",
   terminus: "Open to internships",
   mobileSummary:
     "Vinaa joins Backend and Mobile. SAAI Clinic joins Frontend, Backend and Mobile. iGEN joins Frontend and Backend.",

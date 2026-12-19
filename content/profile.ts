@@ -92,10 +92,16 @@ export const contact = {
     linkedin: "LinkedIn",
     resume: "Resume",
   },
+  // End credits, in rolling order. They come to rest on the last one.
   credits: [
-    { role: "Directed by", value: "Deepaksriram K" },
-    { role: "Filmed in", value: "Erode, Tamil Nadu" },
+    { role: "Directed by", values: ["Deepaksriram K"] },
+    { role: "Starring", values: ["React", "Node.js", "PostgreSQL"] },
+    { role: "Supporting cast", values: ["TypeScript", "React Native", "Python", "YOLOv8"] },
+    { role: "Featuring", values: ["Vinaa", "SAAI Clinic", "iGEN", "Waste Detection"] },
+    { role: "Filmed in", values: ["Erode, Tamil Nadu"] },
+    { role: "Coming next", values: ["An internship"] },
   ],
+  creditsLabels: { pause: "Pause credits", play: "Play credits", replay: "Replay credits" },
   form: {
     heading: "Or send a message",
     name: "Name",

@@ -35,6 +35,11 @@ describe("content", () => {
     const ids = new Set(skillLines.map((l) => l.id));
     for (const c of interchanges) for (const id of c.lines) expect(ids.has(id)).toBe(true);
   });
+
+  it("every project stop on the map matches a project, so its case study link works", () => {
+    const names = projects.map((p) => p.name);
+    for (const c of interchanges) expect(names).toContain(c.project);
+  });
 });
 
 describe("sec", () => {

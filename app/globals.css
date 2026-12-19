@@ -414,12 +414,18 @@ h2 {
   height: auto;
   overflow: visible;
 }
+.mh {
+  display: none;
+  text-align: center;
+  margin: 0.4rem 0 0;
+}
 @media (min-width: 760px) {
   /* Land past most of the section's top padding, so the heading and whole map are in view. */
   #skills {
     scroll-margin-top: calc(2.5rem - clamp(4rem, 9vw, 7rem));
   }
-  .sv {
+  .sv,
+  .mh {
     display: block;
   }
   .lc {
@@ -464,10 +470,19 @@ h2 {
   stroke-linejoin: round;
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.4s ease-in-out var(--t);
+  /* Painted by the train: same start, same duration, same steady pace. */
+  transition: stroke-dashoffset var(--ride) linear var(--t);
 }
-.in .ln {
+.sv.ride .ln {
   stroke-dashoffset: 0;
+}
+/* The unlit track, seen before the trains set off. */
+.sv .rl {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.16;
 }
 .sv .s {
   fill: var(--cd);
@@ -483,21 +498,52 @@ h2 {
     opacity 0.4s ease var(--t),
     transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) var(--t);
 }
-.in .pp {
+.sv.ride .pp {
   opacity: 1;
   transform: none;
+}
+/* Skill stations are there from the start, unlit, and flash in their line's colour on every
+   pass of the train. */
+.sv .st .pp {
+  opacity: 0.35;
+  transform: none;
+}
+.sv.ride .st .pp {
+  opacity: 1;
+}
+.sv.ride:not(.hl) .st .s {
+  animation: lit var(--ride) linear var(--t) infinite;
+}
+@keyframes lit {
+  0%,
+  6% {
+    fill: var(--lc);
+    stroke: var(--lc);
+    stroke-width: 8;
+  }
+  22%,
+  100% {
+    fill: var(--cd);
+    stroke: var(--ink);
+    stroke-width: 3.5;
+  }
 }
 .sv .tx {
   opacity: 0;
   transition: opacity 0.5s ease var(--t);
 }
-.in .tx {
+.sv.ride .tx {
   opacity: 1;
 }
 .sv .tr {
   fill: #fff;
   stroke: var(--ink);
   stroke-width: 3;
+  opacity: 0;
+  transition: opacity 0s var(--t);
+}
+.sv.ride .tr {
+  opacity: 1;
 }
 .tl {
   margin-top: 2.4rem;
@@ -909,6 +955,148 @@ main:focus {
 }
 .sv .ic.on .s {
   stroke: var(--ac);
+}
+/* Project stops that open a case study. */
+.sv a.ic {
+  cursor: pointer;
+  outline: none;
+}
+.sv a.ic:hover .s,
+.sv a.ic:focus-visible .s {
+  stroke: var(--ac);
+  stroke-width: 6;
+}
+.sv a.ic:hover text,
+.sv a.ic:focus-visible text {
+  fill: var(--ai);
+  text-decoration: underline;
+}
+
+/* Poster transition (lib/poster.ts): a copy of the poster travels above the page and any open
+   dialog, while a veil softens the change of page. */
+.fly {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fly-p {
+  position: absolute;
+  border-radius: 1rem;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+.fly-v {
+  position: fixed;
+  inset: 0;
+  z-index: 49; /* just under the site header */
+  background: var(--bg);
+  pointer-events: none;
+}
+/* Quick view: the panel fades in under the poster, then its text rises. */
+dialog.fl[open] {
+  animation: pf 0.25s ease;
+}
+dialog.fl[open]::backdrop {
+  animation: pf 0.3s ease;
+}
+dialog.fl .db {
+  animation: db 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s both;
+}
+@keyframes db {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+dialog.bye[open],
+dialog.bye[open]::backdrop {
+  animation: bye 0.2s ease both;
+}
+@keyframes bye {
+  to {
+    opacity: 0;
+  }
+}
+
+/* End credits: a window the list rolls through once, resting on its last card. */
+.cr {
+  --h: 17rem;
+  --last: 4.4rem;
+  height: var(--h);
+  margin-top: 3rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#0000, #000 22%, #000 78%, #0000);
+  mask-image: linear-gradient(#0000, #000 22%, #000 78%, #0000);
+}
+.cr dl {
+  margin: 0;
+  animation: roll 24s linear both paused;
+}
+.cr[data-state="playing"] dl {
+  animation-play-state: running;
+}
+.cr dl > div + div {
+  margin-top: 2.6rem;
+}
+.cr dt {
+  font:
+    0.72rem var(--font-jbm),
+    monospace;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #bdb9ae;
+  margin-bottom: 0.7rem;
+}
+.cr dd {
+  margin: 0;
+  font:
+    400 1.7rem/1.35 var(--font-anton),
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #f3f1ec;
+}
+@keyframes roll {
+  from {
+    transform: translateY(var(--h));
+  }
+  to {
+    transform: translateY(calc((var(--h) + var(--last)) / 2 - 100%));
+  }
+}
+.cr-btn {
+  margin-top: 0.6rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: none;
+  font:
+    0.78rem var(--font-jbm),
+    monospace;
+  color: #bdb9ae;
+  cursor: pointer;
+}
+.cr-btn:hover {
+  color: #f3f1ec;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cr {
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .cr-btn {
+    display: none;
+  }
 }
 
 /* Icon inside the round header buttons (search). */

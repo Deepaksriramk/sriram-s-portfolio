@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Architecture } from "@/components/case/Architecture";
 import { CaseToc } from "@/components/case/CaseToc";
 import { Gallery } from "@/components/case/Gallery";
 import { DraftTag, Todo } from "@/components/case/Todo";
+import { PosterLink } from "@/components/PosterLink";
 import { caseStudies, caseStudyCopy as t, getCaseStudy, metricLabels } from "@/content/case-studies";
 import { projects } from "@/content/projects";
 import type { CaseStudy, Project } from "@/content/types";
@@ -103,11 +103,12 @@ export default async function CaseStudyPage({ params }: Params) {
   return (
     <main id="main" tabIndex={-1} className="cs">
       <div className="w">
-        <Link className="cs-back ld" href="/#work">
+        <PosterLink className="cs-back ld" href="/#work">
           {t.backToWork}
-        </Link>
+        </PosterLink>
 
-        <header className={`cs-hero ${project.poster} ld`} style={vars({ "--d": ".08s" })}>
+        {/* The poster that was clicked (quick view, or previous / next) grows into this header. */}
+        <header className={`cs-hero ${project.poster}`} data-poster={slug}>
           <span className="bd">{study.status}</span>
           <p className="mo">{t.eyebrow}</p>
           <h1>{project.fullName}</h1>
@@ -312,12 +313,12 @@ export default async function CaseStudyPage({ params }: Params) {
               { p: next, label: `${t.next} →` },
             ].map(({ p, label }) => (
               <div key={label} className="rv">
-                <Link className={`pc ${p.poster}`} href={`/work/${p.slug}`}>
+                <PosterLink className={`pc ${p.poster}`} href={`/work/${p.slug}`} poster={p.poster}>
                   <span className="bd">{p.badge}</span>
                   <b>{p.name}</b>
                   <small>{p.pitch}</small>
                   <span className="go">{label}</span>
-                </Link>
+                </PosterLink>
               </div>
             ))}
           </nav>

@@ -1,8 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { Project } from "@/content/types";
+import { canFly, movePoster } from "@/lib/poster";
+import { PosterLink } from "./PosterLink";
 import { ProjectCard } from "./ProjectCard";
 
 type Labels = {
@@ -17,13 +19,18 @@ type Labels = {
   };
 };
 
-/** Poster grid plus the quick-view dialog from Appendix A. */
+/**
+ * Poster grid plus the quick-view dialog from Appendix A. The clicked poster grows into the
+ * dialog header, and from there into the case study header, or back to its card on closing.
+ */
 export function WorkGrid({ projects, labels }: { projects: Project[]; labels: Labels }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const poster = useRef<HTMLDivElement>(null);
+  const card = useRef<HTMLElement>(null);
   const [open, setOpen] = useState<Project | null>(null);
 
   // Open after React has rendered the chosen project into the dialog.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dl = dialog.current;
     if (open && dl && !dl.open) {
       dl.showModal();
@@ -34,6 +41,33 @@ export function WorkGrid({ projects, labels }: { projects: Project[]; labels: La
   // Leaving the page (e.g. through the case study link) must not leave the scroll lock on.
   useEffect(() => () => document.body.classList.remove("ns"), []);
 
+  const openCard = (p: Project, clicked: HTMLElement) => {
+    card.current = clicked;
+    const fly = canFly();
+    dialog.current?.classList.remove("bye");
+    dialog.current?.classList.toggle("fl", fly);
+    // Rendered and open before the next line, so the poster knows where to land.
+    flushSync(() => setOpen(p));
+    const to = poster.current;
+    if (fly && to) movePoster(clicked, p.poster, to);
+  };
+
+  // The poster goes back to its card while the pop-up fades.
+  const close = () => {
+    const dl = dialog.current;
+    const from = poster.current;
+    if (!dl?.open || dl.classList.contains("bye")) return;
+    if (!open || !from || !card.current || !canFly()) {
+      dl.close();
+      return;
+    }
+    movePoster(from, open.poster, card.current, false);
+    dl.classList.add("bye");
+    void Promise.allSettled(dl.getAnimations({ subtree: true }).map((a) => a.finished)).then(() =>
+      dl.close(),
+    );
+  };
+
   const q = open?.quickView;
   const t = labels.dialog;
 
@@ -41,7 +75,7 @@ export function WorkGrid({ projects, labels }: { projects: Project[]; labels: La
     <>
       <div className="pgrid">
         {projects.map((p, i) => (
-          <ProjectCard key={p.slug} project={p} index={i} cta={labels.cardCta} onOpen={setOpen} />
+          <ProjectCard key={p.slug} project={p} index={i} cta={labels.cardCta} onOpen={openCard} />
         ))}
       </div>
 
@@ -54,18 +88,17 @@ export function WorkGrid({ projects, labels }: { projects: Project[]; labels: La
           setOpen(null);
         }}
         onClick={(e) => {
-          if (e.target === e.currentTarget) e.currentTarget.close();
+          if (e.target === e.currentTarget) close();
+        }}
+        onCancel={(e) => {
+          e.preventDefault();
+          close();
         }}
       >
         {open && q && (
           <>
-            <div className={`dh ${open.poster}`}>
-              <button
-                type="button"
-                className="x"
-                aria-label={t.close}
-                onClick={() => dialog.current?.close()}
-              >
+            <div ref={poster} className={`dh ${open.poster}`}>
+              <button type="button" className="x" aria-label={t.close} onClick={close}>
                 ×
               </button>
               <p className="mo">{q.kicker}</p>
@@ -94,9 +127,16 @@ export function WorkGrid({ projects, labels }: { projects: Project[]; labels: La
                 ))}
               </ul>
               <div className="cta" style={{ marginBottom: 0 }}>
-                <Link className="bt p" href={`/work/${open.slug}`} onClick={() => dialog.current?.close()}>
+                {/* The header grows into the case study header while the pop-up fades. */}
+                <PosterLink
+                  className="bt p"
+                  href={`/work/${open.slug}`}
+                  poster={open.poster}
+                  from={poster}
+                  onLeave={() => dialog.current?.classList.add("bye")}
+                >
                   {t.fullCaseStudy}
-                </Link>
+                </PosterLink>
               </div>
             </div>
           </>

@@ -1,5 +1,6 @@
 import { contact, profile } from "@/content/profile";
 import { ContactForm } from "./ContactForm";
+import { Credits } from "./Credits";
 
 export function Contact() {
   return (
@@ -27,15 +28,7 @@ export function Contact() {
           </a>
         </div>
         <ContactForm />
-        {/* End-credits details (brief 5.10). */}
-        <dl className="rv mx-auto mt-12 mb-0 grid gap-2 font-mono text-[.72rem] tracking-[.3em] text-[#bdb9ae] uppercase">
-          {contact.credits.map((c) => (
-            <div key={c.role} className="flex flex-wrap justify-center gap-x-3">
-              <dt>{c.role}</dt>
-              <dd className="m-0 text-[#f3f1ec]">{c.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <Credits credits={contact.credits} labels={contact.creditsLabels} />
       </div>
     </section>
   );
