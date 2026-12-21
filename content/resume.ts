@@ -7,7 +7,7 @@ const playStore = (slug: string) => projects.find((p) => p.slug === slug)?.links
  * The /resume page, taken from your resume PDF (public/resume.pdf). Your phone number is left
  * out of the web page on purpose: it stays only in the PDF.
  * TODO(verify): your PDF headline is "AI Engineer | Full-Stack Developer"; the site uses
- * profile.role ("Full stack and mobile developer"). This page follows the site.
+ * profile.role ("Software developer"). This page follows the site.
  */
 export const resume = {
   title: "Resume",

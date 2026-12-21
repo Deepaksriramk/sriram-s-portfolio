@@ -5,6 +5,7 @@ export const igenFileStorage = "Google Drive";
 
 export const workSection: SectionCopy & {
   cardCta: string;
+  storeCta: string;
   moreHeading: string;
   dialog: {
     problem: string;
@@ -15,10 +16,10 @@ export const workSection: SectionCopy & {
     fullCaseStudy: string;
   };
 } = {
-  eyebrow: "Work",
   heading: "Now showing",
-  lead: "Four projects. Cards with an arrow open a case study.",
+  lead: "Four projects. Pick a card to see more.",
   cardCta: "View case study →",
+  storeCta: "View on Google Play ↗",
   moreHeading: "More projects",
   dialog: {
     problem: "Problem",
@@ -39,7 +40,7 @@ export const projects: Project[] = [
     poster: "c1",
     badge: "Live on Google Play",
     pitch: "Exam prep app",
-    // Vinaa: card only. No popup, no case study page, no pictures anywhere on the site.
+    // Vinaa: the card opens its Google Play page. No popup, no case study page, no pictures anywhere on the site.
     caseStudy: false,
     stack: ["React Native", "Expo", "TypeScript", "Node.js", "Express", "PostgreSQL", "Redis"],
     links: { playStore: "https://play.google.com/store/apps/details?id=com.greenink.vinaa" },

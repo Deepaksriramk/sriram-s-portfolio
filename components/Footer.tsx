@@ -18,9 +18,7 @@ export function Footer() {
           </a>
         ))}
       </nav>
-      <p className="mx-auto mt-3 mb-0 max-w-[40rem]">{footer.privacy}</p>
       <p className="m-0 mt-3">
-        {footer.builtWith} ·{" "}
         <a href="#top" className="hover:text-[#f3f1ec]">
           {footer.backToTop}
         </a>

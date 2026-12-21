@@ -9,6 +9,7 @@ import { ProjectCard } from "./ProjectCard";
 
 type Labels = {
   cardCta: string;
+  storeCta: string;
   dialog: {
     problem: string;
     role: string;
@@ -21,7 +22,7 @@ type Labels = {
 
 /** The poster under the mouse leans towards it (CSS, .pgrid .pc:hover). */
 function tilt(e: PointerEvent<HTMLElement>) {
-  const card = (e.target as Element).closest<HTMLElement>("button.pc");
+  const card = (e.target as Element).closest<HTMLElement>(".pc:not(.static)");
   if (!card || e.pointerType !== "mouse") return;
   const { left, top, width, height } = card.getBoundingClientRect();
   card.style.setProperty("--ry", `${(((e.clientX - left) / width - 0.5) * 10).toFixed(1)}deg`);
@@ -84,7 +85,14 @@ export function WorkGrid({ projects, labels }: { projects: Project[]; labels: La
     <>
       <div className="pgrid" onPointerMove={tilt}>
         {projects.map((p, i) => (
-          <ProjectCard key={p.slug} project={p} index={i} cta={labels.cardCta} onOpen={openCard} />
+          <ProjectCard
+            key={p.slug}
+            project={p}
+            index={i}
+            cta={labels.cardCta}
+            storeCta={labels.storeCta}
+            onOpen={openCard}
+          />
         ))}
       </div>
 

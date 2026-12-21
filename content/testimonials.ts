@@ -1,7 +1,6 @@
 import type { SectionCopy, Testimonial } from "./types";
 
 export const testimonialsSection: SectionCopy = {
-  eyebrow: "Kind words",
   heading: "What people say",
 };
 

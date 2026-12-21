@@ -3,21 +3,19 @@ import type { NavItem } from "./types";
 export const site = {
   // TODO(content): your custom domain, e.g. https://yourname.dev. Set NEXT_PUBLIC_SITE_URL when you deploy.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  title: "Deepaksriram K | Full stack and mobile developer",
+  title: "Deepaksriram K | Software developer",
   titleTemplate: "%s | Deepaksriram K",
   description:
-    "Deepaksriram K is a full stack and mobile developer in Erode, India, with two apps live on Google Play built with React, Node.js and PostgreSQL.",
+    "Deepaksriram K is a software developer. I build apps that solve real problems. 3+ applications live in production, built with React, Node.js and PostgreSQL. The next one could be yours.",
   locale: "en_IN",
   // Share images, made by scripts/og.mjs (1200×630).
   og: {
     default: "/og/default.png",
-    defaultAlt: "Deepaksriram K, full stack and mobile developer. I build apps that ship.",
+    defaultAlt: "Deepaksriram K, Software developer. I build apps that solve real problems.",
   },
   skipLink: "Skip to content",
   themeToggleLabel: "Toggle theme",
   menuLabel: "Menu",
-  /** Before each section label on the home page, with its number: "Scene 02: Work". */
-  sceneLabel: "Scene",
   palette: {
     buttonLabel: "Search (Ctrl+K or ⌘K)",
     title: "Search the site",

@@ -9,7 +9,6 @@ export const skillsSection: SectionCopy & {
   usedInLabel: string;
   notUsedYet: string;
 } = {
-  eyebrow: "Behind the scenes",
   heading: "Skills are lines.",
   lead: "Projects are the interchanges where they meet.",
   mapLabel: "Metro map of skills converging on open to internships",

@@ -1,6 +1,6 @@
 # Deepaksriram K: portfolio
 
-Personal site of Deepaksriram K, full stack and mobile developer. It is a static site built with Next.js (App Router), TypeScript and Tailwind CSS. There is no server or database.
+Personal site of Deepaksriram K, Software developer. It is a static site built with Next.js (App Router), TypeScript and Tailwind CSS. There is no server or database.
 
 ## Run it
 

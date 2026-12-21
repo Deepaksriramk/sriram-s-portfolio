@@ -2,7 +2,6 @@ import type { Achievement, Profile, SectionCopy } from "./types";
 import { profile } from "./profile";
 
 export const achievementsSection: SectionCopy & { profilesHeading: string; certificationsHeading: string } = {
-  eyebrow: "Achievements",
   heading: "Competitions and profiles",
   lead: "Hackathon entries, certifications and where I practise.",
   profilesHeading: "Coding profiles",

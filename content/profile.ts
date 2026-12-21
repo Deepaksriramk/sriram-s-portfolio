@@ -3,8 +3,8 @@ import type { AccentText } from "./types";
 export const profile = {
   name: "Deepaksriram K",
   shortName: "Deepaksriram",
-  role: "Full stack and mobile developer",
-  status: "Open to internships",
+  role: "Software developer",
+  status: "Open to Internships & Collaborative Projects",
   location: "Erode, Tamil Nadu",
   country: "India",
   email: "sriram934596@gmail.com",
@@ -34,9 +34,9 @@ export const profile = {
 } as const;
 
 export const hero = {
-  headline: { text: "I build apps that", accent: "ship." } satisfies AccentText,
+  headline: { text: "I build apps that solve", accent: "real problems." } satisfies AccentText,
   // The role is shown on its own line under the name (profile.role).
-  pitch: "Two apps live on Google Play, built with React, Node.js and PostgreSQL.",
+  pitch: "3+ applications live in production. The next one could be yours.",
   primaryCta: { label: "View my work", href: "#work" },
   secondaryCta: { label: "Get in touch", href: "#contact" },
   stats: [
@@ -48,7 +48,6 @@ export const hero = {
 };
 
 export const about = {
-  eyebrow: "About",
   heading: "The person behind the builds.",
   // TODO(content): DRAFT bio written from your resume. Edit it into your own words.
   bio: [
@@ -83,7 +82,6 @@ export const about = {
 };
 
 export const contact = {
-  eyebrow: "Contact",
   heading: { text: "Open to", accent: "internships." } satisfies AccentText,
   lead: "Let’s build something together.",
   buttons: {
@@ -126,10 +124,7 @@ export const contact = {
 };
 
 export const footer = {
-  builtWith: "Built with Next.js",
   backToTop: "Back to top ↑",
-  privacy:
-    "Privacy: the contact form sends your name, email and message to Web3Forms, only so I can reply. No cookies.",
   socialLabel: "Social links",
   social: [
     { label: "GitHub", href: profile.links.github },

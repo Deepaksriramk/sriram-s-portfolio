@@ -2,7 +2,6 @@ import type { SectionCopy, Service } from "./types";
 
 // Shown only when site.showServices is true.
 export const servicesSection: SectionCopy = {
-  eyebrow: "Services",
   heading: "How I can help",
 };
 

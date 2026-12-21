@@ -17,7 +17,7 @@ export const intro = {
   ] satisfies IntroCard[],
   title: {
     name: "Deepaksriram K",
-    role: "Full stack and mobile developer",
+    role: "Software developer",
     t: "5.1s",
     d: "2.9s",
     nameT: "5.2s",

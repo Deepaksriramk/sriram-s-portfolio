@@ -11,7 +11,6 @@ export type Link = {
 
 /** Heading block used at the top of most sections. */
 export type SectionCopy = {
-  eyebrow: string;
   heading: string;
   lead?: string;
 };
@@ -34,7 +33,7 @@ export type Project = {
   poster: Poster;
   badge: string;
   pitch: string;
-  /** false for Vinaa: no popup, no case study page, no hover lift. */
+  /** false for Vinaa: no popup and no case study page. Its card opens links.playStore. */
   caseStudy: boolean;
   /** Quick-view dialog content (Appendix A). Only for projects with a case study. */
   quickView?: {

@@ -6,7 +6,7 @@ export function About() {
   return (
     <section id="about">
       <div className="w">
-        <SectionHead eyebrow={about.eyebrow} heading={about.heading} />
+        <SectionHead heading={about.heading} />
         <div className="mt-6 grid items-start gap-12 min-[900px]:grid-cols-[minmax(0,1fr)_20rem]">
           <div>
             {about.bio.map((p) => (

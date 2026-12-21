@@ -245,6 +245,13 @@ h2 {
   letter-spacing: -0.03em;
   margin: 1.5rem 0 0;
 }
+/* Line breaks: the accent words stay together, and the pitch never leaves one word alone. */
+.ht-line em {
+  white-space: nowrap;
+}
+.ht .lead {
+  text-wrap: balance;
+}
 .hero em,
 .big em {
   font-style: normal;
@@ -973,18 +980,6 @@ main:focus {
   text-decoration: underline;
 }
 
-/* Scene markers: "Scene 02: Work". Numbered by CSS, so hidden sections never leave a gap. */
-main {
-  counter-reset: scene;
-}
-main > section {
-  counter-increment: scene;
-}
-[data-scene]::before {
-  content: attr(data-scene) " " counter(scene, decimal-leading-zero) ": ";
-  color: var(--ai);
-}
-
 /* Name reveal: the letters rise one by one, instead of the name fading in as a whole. */
 .hero h1.rv {
   opacity: 1;
@@ -1007,7 +1002,7 @@ main > section {
 
 /* Poster tilt: only with a mouse, and not under reduced motion. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .pgrid button.pc:hover {
+  .pgrid .pc:not(.static):hover {
     transform: perspective(50rem) translateY(-0.5rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   }
 }
@@ -1321,7 +1316,7 @@ dialog.cmdk[open] {
 }
 
 /* Phones: the photo is the background of the top of the hero. The jacket's hem (halfway down the
-   photo) sits at --hip, where the text begins, whatever the size of the screen. */
+   photo) sits at --hip, and the text begins 10px above it, whatever the size of the screen. */
 @media (max-width: 759px) {
   .hero {
     --hip: clamp(280px, 52svh, 480px);
@@ -1363,14 +1358,14 @@ dialog.cmdk[open] {
     position: absolute;
     inset: 0;
     background: linear-gradient(
-      #0000 calc(var(--hip) - var(--bar) - 14svh),
-      var(--bg) calc(var(--hip) - var(--bar) + 3svh)
+      #0000 calc(var(--hip) - var(--bar) - 14svh - 10px),
+      var(--bg) calc(var(--hip) - var(--bar) + 3svh - 10px)
     );
   }
   .ht {
     position: relative;
     z-index: 1;
-    padding: var(--hip) 0 3rem;
+    padding: calc(var(--hip) - 10px) 0 3rem;
   }
 }
 

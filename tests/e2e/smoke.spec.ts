@@ -33,12 +33,16 @@ test("home page: hero, project dialog, palette, theme and skills map", async ({ 
   await page.addInitScript(() => sessionStorage.setItem("seen", "1"));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Deepaksriram K");
-  await expect(page.locator(".ht-role")).toHaveText("Full stack and mobile developer");
-  await expect(page.locator(".ht-line")).toHaveText("I build apps that ship.");
+  await expect(page.locator(".ht-role")).toHaveText("Software developer");
+  await expect(page.locator(".ht-line")).toHaveText("I build apps that solve real problems.");
+  await expect(page.locator(".ht .lead")).toHaveText(/^3\+ applications live in production\./);
   await expect(page.getByRole("img", { name: /Deepaksriram K/ })).toBeVisible();
 
-  // Vinaa is a plain card; the other three open the quick view.
-  await expect(page.locator(".pc.static")).toHaveText(/Vinaa/);
+  // Vinaa goes to Google Play in a new tab, never a popup; the other three open the quick view.
+  const vinaa = page.locator("a.pc");
+  await expect(vinaa).toHaveText(/Vinaa/);
+  await expect(vinaa).toHaveAttribute("href", /^https:\/\/play\.google\.com\/.*com\.greenink\.vinaa$/);
+  await expect(vinaa).toHaveAttribute("target", "_blank");
   await expect(page.locator("button.pc")).toHaveCount(3);
 
   await page.locator("button.pc", { hasText: "SAAI Clinic" }).click();
@@ -286,7 +290,7 @@ test("on phones the photo is the hero background, and the text starts at the hip
       };
     });
     expect(at.photoTop).toBeGreaterThanOrEqual(at.menu - 2);
-    expect(at.text).toBeGreaterThanOrEqual(at.hem);
+    expect(at.text).toBeGreaterThanOrEqual(at.hem - 11); // 10px above the hem, plus rounding
     expect(Math.abs(at.middle - size.width / 2)).toBeLessThan(1);
     expect(at.background).toEqual([0, size.width]);
   }
@@ -349,7 +353,21 @@ test.describe("motion", () => {
     const card = page.locator("button.pc", { hasText: "SAAI Clinic" });
     await card.scrollIntoViewIfNeeded();
     await card.click({ trial: true });
-    const before = await page.evaluate(() => scrollY);
+    // The page scrolls smoothly, so wait until it has stopped before noting where it is.
+    const before = await page.evaluate(
+      () =>
+        new Promise<number>((done) => {
+          let last = -1;
+          let still = 0;
+          const look = () => {
+            still = scrollY === last ? still + 1 : 0;
+            last = scrollY;
+            if (still < 15) requestAnimationFrame(look);
+            else done(last);
+          };
+          look();
+        }),
+    );
     await card.click();
     await expect(page.locator("#dlg")).toBeVisible();
     await landed(page, ".dh");
@@ -404,18 +422,14 @@ test.describe("motion", () => {
     expect(missing).toEqual([]);
   });
 
-  test("scene markers, name and poster tilt", async ({ page }) => {
+  test("name reveal and poster tilt", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Deepaksriram K" })).toBeVisible();
     await expect(page.locator("h1 span").last()).toHaveCSS("opacity", "1");
-    // Numbers come from CSS; the home screen is scene 01.
-    const marker = await page
-      .locator("#work [data-scene]")
-      .evaluate((p) => getComputedStyle(p, "::before").content);
-    expect(marker).toContain("Scene");
-    const card = page.locator("button.pc").first();
-    await card.hover({ position: { x: 20, y: 30 } });
-    await expect(card).toHaveAttribute("style", /--ry: ?-/);
+    for (const card of [page.locator("a.pc"), page.locator("button.pc").first()]) {
+      await card.hover({ position: { x: 20, y: 30 } });
+      await expect(card).toHaveAttribute("style", /--ry: ?-/);
+    }
   });
 
   test("the trains set off on scroll, and project stops open their case study", async ({ page }) => {

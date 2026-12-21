@@ -15,9 +15,9 @@ mkdirSync("public/og", { recursive: true });
 // Kept in step with content/ (plain .mjs can't import the .ts content files).
 const PERSON = {
   name: "Deepaksriram K",
-  role: "Full stack and mobile developer",
-  status: "Open to internships",
-  headline: ["I build apps that", "ship."],
+  role: "Software developer",
+  status: "Open to Internships & Collaborative Projects",
+  headline: ["I build apps that solve", "real problems."],
 };
 const STUDIES = [
   {
@@ -68,12 +68,12 @@ const defaultHtml = `<!doctype html><html><head><style>${base}
 h1 { margin-top: 34px; font: 400 104px/0.95 Anton, sans-serif; text-transform: uppercase; }
 .role { margin-top: 22px; font-size: 34px; color: #bdb9ae; }
 .hl { margin-top: 46px; font-weight: 800; font-size: 46px; letter-spacing: -0.03em; }
-.hl em { font-style: normal; color: #ff8a63; }
+.hl em { white-space: nowrap; font-style: normal; color: #ff8a63; }
 </style></head><body>
 <div class="glow"></div>
 <img class="me" src="${file("public/images/me-800.webp")}" alt="">
 <div class="txt">
-  <p class="mo av"><i></i>${PERSON.status}</p>
+  <p class="mo av"><i></i>${PERSON.status.replace("&", "&amp;")}</p>
   <h1>${PERSON.name}</h1>
   <p class="role">${PERSON.role}</p>
   <p class="hl">${PERSON.headline[0]} <em>${PERSON.headline[1]}</em></p>

@@ -1,5 +1,4 @@
 import { contact, profile } from "@/content/profile";
-import { site } from "@/content/site";
 import { ContactForm } from "./ContactForm";
 import { Credits } from "./Credits";
 
@@ -7,9 +6,6 @@ export function Contact() {
   return (
     <section id="contact" className="dk">
       <div className="w">
-        <p className="mo" data-scene={site.sceneLabel}>
-          {contact.eyebrow}
-        </p>
         <h2 className="big rv">
           {contact.heading.text} <em>{contact.heading.accent}</em>
         </h2>

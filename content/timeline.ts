@@ -2,7 +2,6 @@ import { igenFileStorage } from "./projects";
 import type { SectionCopy, TimelineItem } from "./types";
 
 export const proofSection: SectionCopy = {
-  eyebrow: "Proof",
   heading: "Experience and education",
 };
 

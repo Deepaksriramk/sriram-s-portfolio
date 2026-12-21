@@ -7,7 +7,7 @@ export function Work() {
     <section id="work">
       <div className="w">
         <SectionHead {...workSection} />
-        <WorkGrid projects={projects} labels={{ cardCta: workSection.cardCta, dialog: workSection.dialog }} />
+        <WorkGrid projects={projects} labels={workSection} />
 
         {moreProjects.length > 0 && (
           <div className="mt-16">
