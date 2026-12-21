@@ -264,6 +264,37 @@ test("no page scrolls sideways, from 320 to 1920px", async ({ page }) => {
   }
 });
 
+test("on phones the photo is the hero background, and the text starts at the hip", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const size of [
+    { width: 360, height: 640 },
+    { width: 390, height: 844 },
+    { width: 430, height: 932 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto("/");
+    const at = await page.evaluate(() => {
+      const box = (q: string) => document.querySelector(q)!.getBoundingClientRect();
+      const photo = box(".hero-photo img");
+      return {
+        menu: box(".hd").bottom,
+        photoTop: photo.top,
+        middle: photo.left + photo.width / 2,
+        hem: photo.top + photo.height / 2, // jacket hem: halfway down the picture
+        text: box(".ht .av").top,
+        background: [box(".hero-photo").left, box(".hero-photo").width],
+      };
+    });
+    expect(at.photoTop).toBeGreaterThanOrEqual(at.menu - 2);
+    expect(at.text).toBeGreaterThanOrEqual(at.hem);
+    expect(Math.abs(at.middle - size.width / 2)).toBeLessThan(1);
+    expect(at.background).toEqual([0, size.width]);
+  }
+  // Above that width the photo is back in the flow, next to or under the text.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.locator(".hero-photo")).toHaveCSS("position", "relative");
+});
+
 test("the Skills link shows the whole map on a laptop screen", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const size of [

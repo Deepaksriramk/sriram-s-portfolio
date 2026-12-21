@@ -8,12 +8,12 @@ export const intro = {
   /** Milliseconds until the intro ends on its own. */
   durationMs: 8000,
   cards: [
-    { text: "Exam prep needed", accent: "one place.", t: ".2s", d: "1.6s" },
-    { text: "Clinics needed", accent: "one system.", t: "1.7s", d: "1.5s" },
-    { text: "One developer built", accent: "both.", t: "3.2s", d: "1.3s" },
-    { text: "React.", t: "4.5s", d: ".2s", hit: true },
-    { text: "Node.", t: "4.7s", d: ".2s", hit: true },
-    { text: "", accent: "Postgres.", t: "4.9s", d: ".2s", hit: true },
+    { text: "One idea needed a", accent: "Web app.", t: ".2s", d: "1.6s" },
+    { text: "Another idea needed a", accent: "Mobile app.", t: "1.7s", d: "1.5s" },
+    { text: "A developer built", accent: "both.", t: "3.2s", d: "1.3s" },
+    { text: "Design.", t: "4.5s", d: ".2s", hit: true },
+    { text: "Build.", t: "4.7s", d: ".2s", hit: true },
+    { text: "", accent: "Live.", t: "4.9s", d: ".2s", hit: true },
   ] satisfies IntroCard[],
   title: {
     name: "Deepaksriram K",

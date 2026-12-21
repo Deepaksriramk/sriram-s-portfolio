@@ -1261,7 +1261,8 @@ dialog.cmdk[open] {
 }
 
 /* ===== Hero photo (added at your request; not in Appendix A) =====
-   From 900px it fills the empty right side of the hero; below that it sits under the chips. */
+   From 900px it fills the empty right side of the hero, on tablets it sits under the chips, and on
+   phones it is the background behind the top of the hero. */
 .hero-photo {
   --glow: #7c3aed3d;
   --glow-2: #5b21b626;
@@ -1316,6 +1317,60 @@ dialog.cmdk[open] {
   .hero-photo img {
     width: auto;
     height: min(72svh, 36rem);
+  }
+}
+
+/* Phones: the photo is the background of the top of the hero. The jacket's hem (halfway down the
+   photo) sits at --hip, where the text begins, whatever the size of the screen. */
+@media (max-width: 759px) {
+  .hero {
+    --hip: clamp(280px, 52svh, 480px);
+    --bar: calc(3.7rem + env(safe-area-inset-top, 0px)); /* site header, so it never covers the head */
+    position: relative;
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .hg > .hero-photo {
+    position: absolute;
+    inset: var(--bar) 0 auto;
+    justify-self: stretch; /* full width: "center" above would shrink it to the photo */
+    z-index: 0;
+    display: flex;
+    justify-content: center;
+    width: auto;
+    max-width: none;
+    height: calc(var(--hip) - var(--bar) + 12svh);
+    overflow: hidden;
+    pointer-events: none;
+    /* On screen from the first paint: no entrance to wait for. */
+    opacity: 1;
+    transform: none;
+  }
+  .hero-photo picture {
+    display: contents; /* so the picture itself is centred, even when wider than the screen */
+  }
+  .hero-photo img {
+    flex: none;
+    width: auto;
+    max-width: none;
+    height: calc((var(--hip) - var(--bar)) * 2);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      #0000 calc(var(--hip) - var(--bar) - 14svh),
+      var(--bg) calc(var(--hip) - var(--bar) + 3svh)
+    );
+  }
+  .ht {
+    position: relative;
+    z-index: 1;
+    padding: var(--hip) 0 3rem;
   }
 }
 
