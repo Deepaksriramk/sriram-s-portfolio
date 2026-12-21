@@ -33,10 +33,10 @@ export type Project = {
   poster: Poster;
   badge: string;
   pitch: string;
-  /** false for Vinaa: no popup and no case study page. Its card opens links.playStore. */
+  /** false for Vinaa: it has the quick view, but no case study page. */
   caseStudy: boolean;
-  /** Quick-view dialog content (Appendix A). Only for projects with a case study. */
-  quickView?: {
+  /** Quick-view dialog content (Appendix A). */
+  quickView: {
     kicker: string;
     problem: string;
     role: string;

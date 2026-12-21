@@ -45,6 +45,7 @@ export const resume = {
       link: { label: "Google Play", href: playStore("vinaa") },
       points: [
         "Built a gamified exam prep app for TNPSC, TNUSRB and TRB aspirants: the Express backend and the React Native app, with an Error Vault, a spaced revision scheduler and leaderboards.",
+        "Timed tests in English and Tamil with the time limit enforced on the server, and spreadsheet question imports that are validated before anything is saved.",
       ],
     },
     {
@@ -53,6 +54,7 @@ export const resume = {
       link: { label: "Google Play", href: playStore("saai-clinic") },
       points: [
         "Built a digital patient assessment system for a physiotherapy clinic, with a Node.js backend, a PostgreSQL database and automated PDF patient reports.",
+        "Added role-based access for patients, nurses, doctors and administrators, and appointment booking that prevents double bookings.",
       ],
     },
     {

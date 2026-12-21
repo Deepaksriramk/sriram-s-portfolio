@@ -5,7 +5,7 @@ export const igenFileStorage = "Google Drive";
 
 export const workSection: SectionCopy & {
   cardCta: string;
-  storeCta: string;
+  detailsCta: string;
   moreHeading: string;
   dialog: {
     problem: string;
@@ -14,12 +14,13 @@ export const workSection: SectionCopy & {
     outcome: string;
     close: string;
     fullCaseStudy: string;
+    playStore: string;
   };
 } = {
   heading: "Now showing",
   lead: "Four projects. Pick a card to see more.",
   cardCta: "View case study →",
-  storeCta: "View on Google Play ↗",
+  detailsCta: "View details →",
   moreHeading: "More projects",
   dialog: {
     problem: "Problem",
@@ -28,6 +29,7 @@ export const workSection: SectionCopy & {
     outcome: "Outcome",
     close: "Close",
     fullCaseStudy: "Read the full case study →",
+    playStore: "View on Google Play ↗",
   },
 };
 
@@ -40,8 +42,21 @@ export const projects: Project[] = [
     poster: "c1",
     badge: "Live on Google Play",
     pitch: "Exam prep app",
-    // Vinaa: the card opens its Google Play page. No popup, no case study page, no pictures anywhere on the site.
+    // Vinaa: quick view and Google Play link only. No case study page, no pictures anywhere on the site.
     caseStudy: false,
+    quickView: {
+      kicker: "Exam prep app",
+      problem:
+        "Students preparing for competitive exams need to practise questions, understand their results and go back to the ones they missed.",
+      role: "Developement and Pushing app in play store",
+      stack: "React Native, Node.js, PostgreSQL",
+      outcome: "Live on Google Play",
+      highlights: [
+        "Timed tests in English and Tamil",
+        "Error book with spaced revision",
+        "Test results, progress and study streaks",
+      ],
+    },
     stack: ["React Native", "Expo", "TypeScript", "Node.js", "Express", "PostgreSQL", "Redis"],
     links: { playStore: "https://play.google.com/store/apps/details?id=com.greenink.vinaa" },
     metrics: { users: null, downloads: null, rating: null, questions: null, performance: null },
@@ -57,18 +72,28 @@ export const projects: Project[] = [
     quickView: {
       kicker: "Clinic management app",
       problem: "A physiotherapy clinic needed patient records, treatment plans and payments in one place.",
-      role: "Solo full stack developer",
+      role: "Development and publishing the app on the Play Store",
       stack: "Android and web",
       outcome: "Live on Google Play",
       highlights: [
-        "Patient registration and assessments",
-        "Treatment plans, follow-ups and payments",
-        "PDF evaluation reports",
+        "Patient records and clinical assessments",
+        "Appointments, exercise plans and payments",
+        "PDF reports and invoices",
       ],
     },
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Capacitor", "Node.js", "Express", "PostgreSQL"],
     links: { playStore: "https://play.google.com/store/apps/details?id=com.saai.physiotherapy" },
-    metrics: { users: null, downloads: null, rating: null, records: null, performance: null },
+    metrics: {
+      users: null,
+      downloads: null,
+      rating: null,
+      records: null,
+      performance: null,
+      // Counted in the code (project-details/physiotherapy-clinic-management.md).
+      screens: "38",
+      tables: "29",
+      testFiles: "22",
+    },
   },
   {
     slug: "igen",
@@ -109,13 +134,14 @@ export const projects: Project[] = [
       stack: "Python, YOLOv8",
       outcome: "Completed with a full project report",
       highlights: [
-        "Detects waste in images with YOLOv8",
-        "Quantifies the detected waste",
+        "Detects waste in images and video with YOLOv8",
+        "Counts it and grades pollution by area covered",
         "Documented in a written project report",
       ],
     },
     stack: ["Python", "YOLOv8", "OpenCV"],
     links: {},
+    // Fill these after a full training run on a separate validation set.
     metrics: { mAP: null, datasetSize: null, accuracy: null, performance: null },
   },
 ];

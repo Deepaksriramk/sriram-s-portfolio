@@ -38,17 +38,28 @@ test("home page: hero, project dialog, palette, theme and skills map", async ({ 
   await expect(page.locator(".ht .lead")).toHaveText(/^3\+ applications live in production\./);
   await expect(page.getByRole("img", { name: /Deepaksriram K/ })).toBeVisible();
 
-  // Vinaa goes to Google Play in a new tab, never a popup; the other three open the quick view.
-  const vinaa = page.locator("a.pc");
-  await expect(vinaa).toHaveText(/Vinaa/);
-  await expect(vinaa).toHaveAttribute("href", /^https:\/\/play\.google\.com\/.*com\.greenink\.vinaa$/);
-  await expect(vinaa).toHaveAttribute("target", "_blank");
-  await expect(page.locator("button.pc")).toHaveCount(3);
+  // All four open the quick view. Vinaa has no case study: its links go to Google Play.
+  await expect(page.locator("button.pc")).toHaveCount(4);
+  const dialog = page.locator("#dlg");
+  await page.locator("button.pc", { hasText: "Vinaa" }).click();
+  await expect(dialog.getByRole("heading", { name: "Vinaa" })).toBeVisible();
+  for (const name of [/^Live on Google Play/, /^View on Google Play/]) {
+    const link = dialog.getByRole("link", { name });
+    await expect(link).toHaveAttribute("href", /^https:\/\/play\.google\.com\/.*com\.greenink\.vinaa$/);
+    await expect(link).toHaveAttribute("target", "_blank");
+  }
+  await expect(dialog.getByRole("link", { name: /case study/ })).toHaveCount(0);
+  await expect(dialog.locator("img")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
 
   await page.locator("button.pc", { hasText: "SAAI Clinic" }).click();
-  const dialog = page.locator("#dlg");
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("heading", { name: "SAAI Clinic" })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /^Live on Google Play/ })).toHaveAttribute(
+    "href",
+    /com\.saai\.physiotherapy$/,
+  );
   await expect(dialog.getByRole("link", { name: /full case study/ })).toHaveAttribute(
     "href",
     "/work/saai-clinic",
@@ -102,11 +113,20 @@ test.describe("case studies, resume and 404", () => {
       "href",
       /play\.google\.com\/store\/apps\/details\?id=com\.saai\.physiotherapy/,
     );
-    for (const h of ["At a glance", "Problem", "Goals", "Solution", "Architecture", "Key features"])
+    for (const h of [
+      "At a glance",
+      "Problem",
+      "Goals",
+      "Solution",
+      "Architecture",
+      "Key features",
+      "Challenges",
+      "Results",
+      "What I learned",
+    ])
       await expect(page.getByRole("heading", { level: 2, name: h })).toBeVisible();
-    // Unwritten sections and dev-only placeholders never reach the production build.
+    // Dev-only placeholders never reach the production build.
     await expect(page.locator(".cs-todo, .cs-draft")).toHaveCount(0);
-    await expect(page.getByRole("heading", { level: 2, name: "Challenges" })).toHaveCount(0);
     // Contents: a desktop-only list that jumps to each section.
     const toc = page.getByRole("navigation", { name: "On this page" });
     await toc.getByRole("link", { name: "Architecture" }).click();
@@ -116,6 +136,9 @@ test.describe("case studies, resume and 404", () => {
     await expect(more.getByRole("link")).toHaveCount(2);
     await more.getByRole("link", { name: /Next project/ }).click();
     await expect(page).toHaveURL(/\/work\/igen$/);
+    // Sections that are not written yet are left out.
+    await expect(page.getByRole("heading", { level: 2, name: "Key features" })).toBeVisible();
+    await expect(page.locator("#challenges, #learned, #screenshots, .cs-todo, .cs-draft")).toHaveCount(0);
   });
 
   test("Vinaa has no case study page", async ({ page }) => {
@@ -352,28 +375,21 @@ test.describe("motion", () => {
     await page.goto("/");
     const card = page.locator("button.pc", { hasText: "SAAI Clinic" });
     await card.scrollIntoViewIfNeeded();
-    await card.click({ trial: true });
-    // The page scrolls smoothly, so wait until it has stopped before noting where it is.
-    const before = await page.evaluate(
-      () =>
-        new Promise<number>((done) => {
-          let last = -1;
-          let still = 0;
-          const look = () => {
-            still = scrollY === last ? still + 1 : 0;
-            last = scrollY;
-            if (still < 15) requestAnimationFrame(look);
-            else done(last);
-          };
-          look();
-        }),
-    );
+    await card.evaluate((el) => {
+      // Playwright scrolls to the card itself before it clicks: do that at once, not smoothly,
+      // and note where the page is at the moment of the click.
+      document.documentElement.style.scrollBehavior = "auto";
+      el.addEventListener("click", () => (document.body.dataset.at = String(scrollY)), { capture: true });
+    });
     await card.click();
     await expect(page.locator("#dlg")).toBeVisible();
     await landed(page, ".dh");
     // Centred over the page, which has not moved.
     await expect(page.locator(".dh")).toBeInViewport({ ratio: 1 });
-    expect(await page.evaluate(() => scrollY)).toBe(before);
+    const [now, at] = await page.evaluate(() => [scrollY, Number(document.body.dataset.at)]);
+    expect(at).toBeGreaterThan(0);
+    expect(now).toBe(at);
+    await page.evaluate(() => (document.documentElement.style.scrollBehavior = ""));
     expect(await moves(page)).toBe(1);
 
     // Closing sends it back to the card, which gets the focus back.
@@ -426,10 +442,9 @@ test.describe("motion", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Deepaksriram K" })).toBeVisible();
     await expect(page.locator("h1 span").last()).toHaveCSS("opacity", "1");
-    for (const card of [page.locator("a.pc"), page.locator("button.pc").first()]) {
-      await card.hover({ position: { x: 20, y: 30 } });
-      await expect(card).toHaveAttribute("style", /--ry: ?-/);
-    }
+    const card = page.locator("button.pc").first();
+    await card.hover({ position: { x: 20, y: 30 } });
+    await expect(card).toHaveAttribute("style", /--ry: ?-/);
   });
 
   test("the trains set off on scroll, and project stops open their case study", async ({ page }) => {

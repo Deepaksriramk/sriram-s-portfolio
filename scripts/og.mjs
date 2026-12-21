@@ -24,7 +24,8 @@ const STUDIES = [
     slug: "saai-clinic",
     title: "SAAI Physiotherapy Clinic",
     status: "Live on Google Play",
-    tagline: "Patient assessment and management for a physiotherapy clinic, on Android and the web.",
+    tagline:
+      "Patient records, assessments, appointments, treatment and billing for a clinic, on Android and the web.",
     gradient: "#2dd4bf, #0b6b63",
     wash: false,
   },

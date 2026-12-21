@@ -9,7 +9,7 @@ import { ProjectCard } from "./ProjectCard";
 
 type Labels = {
   cardCta: string;
-  storeCta: string;
+  detailsCta: string;
   dialog: {
     problem: string;
     role: string;
@@ -17,12 +17,13 @@ type Labels = {
     outcome: string;
     close: string;
     fullCaseStudy: string;
+    playStore: string;
   };
 };
 
 /** The poster under the mouse leans towards it (CSS, .pgrid .pc:hover). */
 function tilt(e: PointerEvent<HTMLElement>) {
-  const card = (e.target as Element).closest<HTMLElement>(".pc:not(.static)");
+  const card = (e.target as Element).closest<HTMLElement>(".pc");
   if (!card || e.pointerType !== "mouse") return;
   const { left, top, width, height } = card.getBoundingClientRect();
   card.style.setProperty("--ry", `${(((e.clientX - left) / width - 0.5) * 10).toFixed(1)}deg`);
@@ -89,8 +90,7 @@ export function WorkGrid({ projects, labels }: { projects: Project[]; labels: La
             key={p.slug}
             project={p}
             index={i}
-            cta={labels.cardCta}
-            storeCta={labels.storeCta}
+            cta={p.caseStudy ? labels.cardCta : labels.detailsCta}
             onOpen={openCard}
           />
         ))}
@@ -136,7 +136,16 @@ export function WorkGrid({ projects, labels }: { projects: Project[]; labels: La
               </div>
               <div className="sp">
                 <span>{t.outcome}</span>
-                <p>{q.outcome}</p>
+                <p>
+                  {/* "Live on Google Play" opens the app's page there. */}
+                  {open.links.playStore ? (
+                    <a className="ol" href={open.links.playStore} target="_blank" rel="noopener">
+                      {q.outcome} ↗
+                    </a>
+                  ) : (
+                    q.outcome
+                  )}
+                </p>
               </div>
               <ul>
                 {q.highlights.map((h) => (
@@ -144,16 +153,23 @@ export function WorkGrid({ projects, labels }: { projects: Project[]; labels: La
                 ))}
               </ul>
               <div className="cta" style={{ marginBottom: 0 }}>
-                {/* The header grows into the case study header while the pop-up fades. */}
-                <PosterLink
-                  className="bt p"
-                  href={`/work/${open.slug}`}
-                  poster={open.poster}
-                  from={poster}
-                  onLeave={() => dialog.current?.classList.add("closing")}
-                >
-                  {t.fullCaseStudy}
-                </PosterLink>
+                {/* The header grows into the case study header while the pop-up fades. Vinaa has
+                    no case study, so its button goes to Google Play. */}
+                {open.caseStudy ? (
+                  <PosterLink
+                    className="bt p"
+                    href={`/work/${open.slug}`}
+                    poster={open.poster}
+                    from={poster}
+                    onLeave={() => dialog.current?.classList.add("closing")}
+                  >
+                    {t.fullCaseStudy}
+                  </PosterLink>
+                ) : (
+                  <a className="bt p" href={open.links.playStore} target="_blank" rel="noopener">
+                    {t.playStore}
+                  </a>
+                )}
               </div>
             </div>
           </>

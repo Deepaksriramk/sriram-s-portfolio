@@ -15,10 +15,11 @@ describe("content", () => {
     for (const url of Object.values(profile.links)) expect(url).toMatch(/^https:\/\//);
   });
 
-  it("Vinaa never opens a popup or case study", () => {
+  it("Vinaa has a quick view, but no case study", () => {
     const vinaa = projects.find((p) => p.slug === "vinaa");
     expect(vinaa?.caseStudy).toBe(false);
-    expect(vinaa?.quickView).toBeUndefined();
+    expect(vinaa?.quickView.outcome).toBe("Live on Google Play");
+    expect(vinaa?.links.playStore).toMatch(/com\.greenink\.vinaa$/);
   });
 
   it("every case study project has quick-view content and a unique slug", () => {

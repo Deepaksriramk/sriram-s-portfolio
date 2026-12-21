@@ -23,7 +23,7 @@ export const caseStudyCopy = {
   architectureLabel: "How the parts connect",
   connectsLabel: "Also connects to",
   challengeLabel: "Challenge",
-  solvedLabel: "How I solved it",
+  solvedLabel: "How it was solved",
   moreLabel: "More case studies",
   prev: "Previous project",
   next: "Next project",
@@ -60,57 +60,104 @@ export const metricLabels: Record<string, string> = {
   mAP: "mAP",
   datasetSize: "Dataset size",
   performance: "Performance",
+  screens: "App screens",
+  tables: "Database tables",
+  testFiles: "Backend test files",
 };
 
 /*
- * Case studies, seeded from your resume, your GitHub README and the master prompt.
- * Problem, goals and solution are DRAFTS written from those facts: edit them into your own
- * words. Everything set to null is still to be written (see the TODO text above).
+ * Case studies. SAAI Clinic and Waste Detection follow your project-details files (Dec 2026).
+ * iGEN's problem, goals and solution are still DRAFTS written from your resume and GitHub README.
+ * Everything set to null is still to be written (see the TODO text above).
  */
 export const caseStudies: CaseStudy[] = [
   {
     slug: "saai-clinic",
-    tagline: "Patient assessment and management for a physiotherapy clinic, on Android and the web.",
+    tagline:
+      "Patient records, assessments, appointments, treatment and billing for a clinic, on Android and the web.",
     status: "Live on Google Play",
     glance: {
-      role: "Solo full stack developer",
-      timeline: null, // TODO(content)
+      role: " Developement and Pushing app in play store",
+      timeline: "Apr–Dec 2026",
       team: "Solo",
     },
-    drafts: ["problem", "goals", "solution"],
+    drafts: [],
     problem: [
-      "A physiotherapy clinic in Erode needed patient records, assessments, treatment plans and payments in one place, along with evaluation reports it could hand to patients.",
+      "Physiotherapy teams work across patient intake, assessments, appointments, treatment plans, visits, billing and reports. When those are kept apart, it is hard to follow one patient’s care from start to finish.",
     ],
     goals: [
-      "Register patients and keep each patient’s history in one record.",
-      "Let doctors and therapists record detailed assessments.",
-      "Plan treatment and keep track of follow-ups and payments.",
-      "Produce PDF evaluation reports automatically.",
+      "Bring patient and staff work into one app for daily clinic use.",
+      "Record structured clinical assessments and patient history.",
+      "Coordinate appointments, therapists, exercise plans and session checkouts.",
+      "Produce patient reports and bills from the saved records.",
     ],
     solution: [
-      "I built the app on my own, from the database to the screen. The front end is React and TypeScript, packaged for Android with Capacitor and also served on the web.",
-      "It talks to a Node.js and Express API backed by PostgreSQL, and patient evaluation reports come out as PDFs automatically.",
+      "I built one app for the web and Android, with separate workspaces for patients, nurses, doctors and administrators. It covers patient records, assessment forms, appointment booking, exercise plans, session checkout and reports.",
+      "The front end is React and TypeScript, packaged for Android with Capacitor. It talks to a Node.js and Express API with token-based login and a PostgreSQL database, and the reports and invoices are generated as PDFs with PDFKit.",
     ],
     architecture: {
       flow: [
         { label: "Android and web app", detail: "React, TypeScript, Vite, Tailwind CSS, Capacitor" },
-        { label: "API", detail: "Node.js, Express" },
+        { label: "API", detail: "Node.js, Express, JWT, Zod" },
         { label: "Database", detail: "PostgreSQL" },
+      ],
+      connects: [
+        { label: "PDF reports", detail: "Reports and invoices, made with PDFKit" },
+        { label: "Private file storage", detail: "Patient attachments, S3-compatible" },
       ],
     },
     features: [
-      { title: "Patient registration", text: "Each patient gets one record that holds their whole history." },
       {
-        title: "Assessments",
-        text: "Doctor and therapist assessments, including range of motion, muscle power, and neurological and cardiovascular exams.",
+        title: "Clinical assessments",
+        text: "Forms for patient history, symptoms, vitals, diagnosis and clinical examinations.",
       },
-      { title: "Treatment plans", text: "Plans recorded against each patient’s assessment." },
-      { title: "Follow-ups and payments", text: "Follow-up visits and payments tracked in the same record." },
-      { title: "PDF evaluation reports", text: "Evaluation reports generated as PDFs." },
+      {
+        title: "Movement and strength",
+        text: "Range of motion and muscle power recorded for the left and right side, with checks on every value.",
+      },
+      {
+        title: "Appointment booking",
+        text: "Shows the open slots, and the server stops a therapist from being booked twice.",
+      },
+      {
+        title: "Role-based access",
+        text: "Patients, nurses, doctors and administrators each get their own screens.",
+      },
+      { title: "Exercise plans", text: "A plan for each patient, built from a reusable exercise library." },
+      { title: "Session checkout", text: "Payment, follow-up and patient status handled in one step." },
+      {
+        title: "PDF reports",
+        text: "Reports can be previewed and downloaded, and invoices are generated too.",
+      },
+      {
+        title: "Private attachments",
+        text: "Uploaded files are checked by type and kept in private storage.",
+      },
     ],
     screenshots: [], // TODO(content)
-    challenges: null, // TODO(content)
-    learned: null, // TODO(content)
+    challenges: [
+      {
+        challenge:
+          "A patient belongs to one doctor but can be treated by different therapists. Changing the therapist must not change who owns the patient.",
+        solution:
+          "I stored the owning doctor and the supervising therapist as separate fields, limited each person to the patients they should see, and covered those rules with tests.",
+      },
+      {
+        challenge: "Clinical data comes in many shapes, but every PDF report has to look the same.",
+        solution:
+          "I added one step that puts the data into a standard form before it is drawn, and layout tests for reports that run over several pages.",
+      },
+      {
+        challenge: "Two bookings can compete for the same therapist and time slot.",
+        solution:
+          "I count bookings per therapist and for the whole clinic, check for conflicts on the server, and test that overlapping bookings are refused.",
+      },
+    ],
+    learned: [
+      "Keep patient ownership separate from therapist assignment, so a change of therapist changes nothing else.",
+      "Put clinical data into one standard form before showing it in a preview or a PDF.",
+      "Test booking conflicts on the server, not only on the booking screen.",
+    ],
   },
   {
     slug: "igen",
@@ -153,6 +200,7 @@ export const caseStudies: CaseStudy[] = [
       },
       { title: "Clients and pipelines", text: "Client companies and their hiring pipelines in one place." },
       { title: "Interview calendar", text: "Interviews scheduled on a calendar." },
+      { title: "Employee management", text: "Employee records kept in the same system as candidates." },
       { title: "Dashboard", text: "An overview of the team’s work." },
       { title: "GreyHR archive", text: "Joined candidates are archived to GreyHR." },
       { title: "Notes and notifications", text: "Notes on candidates and notifications for the team." },
@@ -173,39 +221,71 @@ export const caseStudies: CaseStudy[] = [
       timeline: "Semester project", // TODO(content): dates
       team: "Team of four",
     },
-    drafts: ["problem", "goals", "solution"],
+    drafts: [],
     problem: [
-      "Waste needs to be detected and measured automatically from images and video, so that pollution can be graded the same way every time.",
+      "Waste in photos and videos is slow to count by hand, especially when someone needs a quick summary of a scene. Two people can also judge the same scene differently.",
     ],
     goals: [
-      "Detect plastic, paper and cardboard, and metal.",
-      "Work on both images and videos.",
-      "Count detections and estimate the area the waste covers.",
-      "Grade pollution as Low, Medium or High.",
+      "Detect plastic, paper and cardboard, and metal in images and video.",
+      "Count the objects and estimate how much of the picture they cover.",
+      "Grade every scene as Low, Medium or High pollution.",
+      "Save marked-up results, and support training a custom detector.",
     ],
     solution: [
-      "We used Ultralytics YOLO (YOLOv8) to detect plastic, paper and cardboard, and metal, then OpenCV to draw bounding boxes, count detections and estimate the area the waste covers.",
-      "From those numbers the system grades pollution as Low, Medium or High. The project is documented in a full written report.",
+      "We built a Python command-line tool that takes an image or a video, finds the waste with Ultralytics YOLO (YOLOv8), and uses OpenCV to draw the boxes and save a marked-up copy. Video is processed frame by frame.",
+      "The grade comes from the share of the picture covered by detection boxes. It is a visual estimate, not a measurement of real-world volume.",
     ],
     architecture: {
       flow: [
-        { label: "Image or video", detail: "Input" },
+        { label: "Image or video", detail: "Python command-line tool" },
         { label: "Detection", detail: "Ultralytics YOLO (YOLOv8)" },
         { label: "Quantification", detail: "OpenCV: boxes, counts, area" },
         { label: "Severity", detail: "Low, Medium or High" },
       ],
     },
     features: [
+      { title: "Image analysis", text: "Finds and counts waste in a picture, then saves a marked-up copy." },
+      {
+        title: "Video analysis",
+        text: "Works through a video frame by frame, with an optional live preview.",
+      },
+      {
+        title: "Area-based grade",
+        text: "Low, Medium or High, from how much of the picture the waste covers.",
+      },
       { title: "Three waste types", text: "Plastic, paper and cardboard, and metal." },
-      { title: "Images and video", text: "Works on still images and on video." },
-      { title: "Bounding boxes and counts", text: "Every detection is boxed and counted." },
-      { title: "Area estimate", text: "Estimates the area the waste covers." },
-      { title: "Severity grade", text: "Grades pollution as Low, Medium or High." },
+      {
+        title: "Choice of models",
+        text: "Standard YOLOv8, custom-trained models, or YOLO-World with text prompts.",
+      },
+      { title: "Custom training", text: "A training script with adjustable dataset, epochs and image size." },
       { title: "Written report", text: "Documented in a full project report." },
     ],
     screenshots: [], // TODO(content)
-    challenges: null, // TODO(content)
-    learned: null, // TODO(content)
+    challenges: [
+      {
+        challenge:
+          "The number of objects says little about a scene: one large pile can matter more than ten small pieces.",
+        solution:
+          "We graded each scene by the area the detections cover instead of their count, and kept the limits for Low, Medium and High in one place.",
+      },
+      {
+        challenge:
+          "Standard YOLOv8, YOLO-World and custom models each need to be told what counts as waste in a different way.",
+        solution:
+          "We gave each kind its own path: text prompts for YOLO-World, and a filter that ignores everyday objects for standard YOLOv8.",
+      },
+      {
+        challenge: "Images and videos need different handling, even with the same detector.",
+        solution:
+          "We split them: images are processed once, while videos are read, marked up and written back frame by frame.",
+      },
+    ],
+    learned: [
+      "Keep the scoring rule in one place, so detection and grading always agree.",
+      "Images and videos need separate handling, even when they share a detector.",
+      "Check the labels and the train and validation split before trusting a model’s score.",
+    ],
   },
 ];
 

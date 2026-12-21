@@ -352,13 +352,6 @@ h2 {
     0 0 0 0.2rem var(--ac),
     0 1.4rem 2.6rem #0004;
 }
-.pc.static {
-  cursor: default;
-}
-.pc.static:hover {
-  transform: none;
-  box-shadow: none;
-}
 .pc::after {
   content: "";
   position: absolute;
@@ -683,6 +676,16 @@ dialog[open] {
   color: var(--mute);
   padding-top: 0.2rem;
 }
+.ol {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ac);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+.ol:hover {
+  color: var(--ai);
+}
 .db ul {
   margin: 1rem 0 0;
   padding-left: 1.2rem;
@@ -1002,7 +1005,7 @@ main:focus {
 
 /* Poster tilt: only with a mouse, and not under reduced motion. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .pgrid .pc:not(.static):hover {
+  .pgrid .pc:hover {
     transform: perspective(50rem) translateY(-0.5rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   }
 }
@@ -1714,6 +1717,7 @@ a.bt:not(.p):hover {
 .cs-stats div {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end; /* numbers line up even when one label takes two lines */
 }
 .cs-stats dd {
   margin: 0;
