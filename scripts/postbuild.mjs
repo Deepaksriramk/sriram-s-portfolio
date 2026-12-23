@@ -14,7 +14,11 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import nextEnv from "@next/env";
 import { headersFile, scriptPolicy } from "./security-headers.mjs";
+
+// This runs as its own Node process, so read .env.local / .env the way `next build` does.
+nextEnv.loadEnvConfig(process.cwd());
 
 const OUT = "out";
 const INLINE = /<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g;
@@ -79,7 +83,7 @@ for (const file of htmlFiles(OUT)) {
 writeFileSync(join(OUT, "_headers"), headersFile());
 
 // Same fallback as content/site.ts.
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 const urls = [...htmlFiles(OUT)]
   .map((f) =>
     f

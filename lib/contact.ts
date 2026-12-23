@@ -16,6 +16,12 @@ export type SendResult = "sent" | "error";
 /**
  * Posts a message to Web3Forms from the browser (no server of our own). The access key is
  * public by design. Resolves "error" on any failure, including a 15s timeout.
+ *
+ * Sent as FormData with no custom headers, like Web3Forms' own snippet: a "simple"
+ * cross-origin request, so the browser skips the CORS preflight.
+ * No botcheck field: our honeypot runs before this, and Web3Forms reads any value as spam.
+ * Testing: Web3Forms' bot filter blocks headless browsers (it looks like a CORS error), so an
+ * automated test needs a normal user agent.
  */
 export async function sendMessage(
   data: ContactInput,
@@ -24,21 +30,15 @@ export async function sendMessage(
   const { key, subject, fetchImpl = fetch, timeoutMs = 15000 } = opts;
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), timeoutMs);
+  const body = new FormData();
+  body.append("access_key", key);
+  body.append("subject", `${subject} ${data.name}`);
+  body.append("from_name", data.name);
+  body.append("name", data.name);
+  body.append("email", data.email);
+  body.append("message", data.message);
   try {
-    const res = await fetchImpl(WEB3FORMS_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: key,
-        subject: `${subject} ${data.name}`,
-        from_name: data.name,
-        name: data.name,
-        email: data.email,
-        message: data.message,
-        botcheck: false,
-      }),
-      signal: abort.signal,
-    });
+    const res = await fetchImpl(WEB3FORMS_URL, { method: "POST", body, signal: abort.signal });
     const json = (await res.json().catch(() => null)) as { success?: boolean } | null;
     return res.ok && json?.success ? "sent" : "error";
   } catch {

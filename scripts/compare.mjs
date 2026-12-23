@@ -56,6 +56,8 @@ for (const theme of themes) {
         colorScheme: theme,
         reducedMotion: "reduce",
       });
+      // Dark is the default whatever the system says, so pick the theme the way the toggle does.
+      await ctx.addInitScript((t) => localStorage.setItem("th", t), theme);
       const page = await ctx.newPage();
       await page.goto(`http://localhost:4319${path}`, { waitUntil: "networkidle" });
       await page.evaluate(() => document.fonts.ready);

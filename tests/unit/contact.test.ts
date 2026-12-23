@@ -45,13 +45,17 @@ describe("sending to Web3Forms", () => {
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe(WEB3FORMS_URL);
     expect(init.method).toBe("POST");
-    expect(JSON.parse(String(init.body))).toMatchObject({
+    // FormData and no custom headers, as in Web3Forms' own snippet (no CORS preflight).
+    expect(init.headers).toBeUndefined();
+    expect(init.body).toBeInstanceOf(FormData);
+    expect(Object.fromEntries(init.body as FormData)).toMatchObject({
       access_key: "k-123",
       subject: "Portfolio message from Asha",
       name: "Asha",
       email: "asha@example.com",
       message: good.message,
     });
+    expect((init.body as FormData).has("botcheck")).toBe(false);
   });
 
   it("reports an error when the service says no, fails or times out", async () => {

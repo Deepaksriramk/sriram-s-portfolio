@@ -8,7 +8,7 @@ import { profile } from "@/content/profile";
 import { nav, site } from "@/content/site";
 import { introInitScript } from "@/lib/intro";
 import { pageMeta } from "@/lib/seo";
-import { themeInitScript } from "@/lib/theme";
+import { THEME_COLORS, themeInitScript } from "@/lib/theme";
 import { anton, bricolage, mono } from "./fonts";
 import "./globals.css";
 
@@ -40,11 +40,9 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0e14" },
-  ],
+  colorScheme: "dark light",
+  // Dark is the default theme; lib/theme.ts switches this when the visitor picks light.
+  themeColor: THEME_COLORS.dark,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

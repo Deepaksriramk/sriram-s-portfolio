@@ -1,8 +1,8 @@
 import type { NavItem } from "./types";
 
 export const site = {
-  // TODO(content): your custom domain, e.g. https://yourname.dev. Set NEXT_PUBLIC_SITE_URL when you deploy.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // https://deepaksriram.me, from NEXT_PUBLIC_SITE_URL (.env.local; set it on the host too).
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   title: "Deepaksriram K | Software developer",
   titleTemplate: "%s | Deepaksriram K",
   description:

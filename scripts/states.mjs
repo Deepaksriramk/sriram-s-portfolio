@@ -16,6 +16,8 @@ for (const [w, h] of [
     const p = await (
       await b.newContext({ viewport: { width: w, height: h }, colorScheme: theme, reducedMotion: "reduce" })
     ).newPage();
+    // Dark is the default whatever the system says, so pick the theme the way the toggle does.
+    await p.context().addInitScript((t) => localStorage.setItem("th", t), theme);
     await p.goto("http://localhost:4321/");
     await p.evaluate(() => document.fonts.ready);
     await p.locator("button.pc", { hasText: "iGEN" }).click();
