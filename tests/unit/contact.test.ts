@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { contact } from "@/content/profile";
-import { MIN_FILL_MS, WEB3FORMS_URL, looksLikeBot, mailtoHref, sendMessage } from "@/lib/contact";
+import { FORM_KEY, MIN_FILL_MS, WEB3FORMS_URL, looksLikeBot, mailtoHref, sendMessage } from "@/lib/contact";
 import { validateContact } from "@/lib/validators";
 
 const errors = contact.form.errors;
@@ -35,6 +35,10 @@ describe("contact validation", () => {
 });
 
 describe("sending to Web3Forms", () => {
+  it("always has an access key, so the form never falls back to the mail app by mistake", () => {
+    expect(FORM_KEY).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+  });
+
   const json = (body: unknown, ok = true) =>
     vi.fn(async () => ({ ok, json: async () => body }) as unknown as Response);
 

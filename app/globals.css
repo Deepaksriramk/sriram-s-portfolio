@@ -42,18 +42,12 @@
   --cd: #151722;
   --ai: #ff8a63;
 }
-/* Theme change: every colour fades for 0.45s (THEME_FADE_MS in lib/theme.ts). The class is
-   only on <html> during the change, and never added when the visitor prefers reduced motion. */
-html.theme-fade,
-html.theme-fade *,
-html.theme-fade *::before,
-html.theme-fade *::after {
-  transition-property:
-    background-color, color, border-color, outline-color, text-decoration-color, fill, stroke,
-    box-shadow, --glow, --glow-2 !important;
-  transition-duration: 0.45s !important;
-  transition-timing-function: ease !important;
-  transition-delay: 0s !important;
+/* Theme change: the whole page cross-fades once (View Transitions, lib/theme.ts). One GPU
+   fade of two snapshots, so it is smooth on phones. `theme-vt` is on <html> only during it. */
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 * {
   box-sizing: border-box;
@@ -1275,17 +1269,6 @@ dialog.cmdk[open] {
 :root:not([data-theme="light"]) .hero-photo {
   --glow: #7c3aed73;
   --glow-2: #4c1d9540;
-}
-/* Registered as colours so the glow fades with the theme instead of jumping. */
-@property --glow {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --glow-2 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
 }
 /* The light below is wider than the photo: cut it at the window edge so the page can't scroll
    sideways. */

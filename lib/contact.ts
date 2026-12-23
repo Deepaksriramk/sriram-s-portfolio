@@ -8,6 +8,13 @@ export const CONTACT_LIMITS = {
 
 export const WEB3FORMS_URL = "https://api.web3forms.com/submit";
 
+/**
+ * Web3Forms access key for deepaksriram.me. Public by design (it ends up in the page's
+ * JavaScript either way), so it lives here too: the form sends even if the host's
+ * NEXT_PUBLIC_FORM_KEY setting is missing, instead of falling back to the mail app.
+ */
+export const FORM_KEY = process.env.NEXT_PUBLIC_FORM_KEY || "bda68459-1a6a-4cd6-9bf2-6a8fb6109e4e";
+
 /** Anything faster than this from page load to submit is treated as a bot. */
 export const MIN_FILL_MS = 3000;
 

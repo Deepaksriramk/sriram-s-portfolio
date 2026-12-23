@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { contact, profile } from "@/content/profile";
-import { CONTACT_LIMITS, looksLikeBot, mailtoHref, sendMessage } from "@/lib/contact";
+import { CONTACT_LIMITS, FORM_KEY, looksLikeBot, mailtoHref, sendMessage } from "@/lib/contact";
 import type { ContactInput } from "@/lib/validators";
 
 type Field = keyof ContactInput;
 type Status = "idle" | "sending" | "sent" | "error" | "mailto";
 
 const t = contact.form;
-const KEY = process.env.NEXT_PUBLIC_FORM_KEY ?? "";
+const KEY = FORM_KEY;
 
 // The validator (zod, about 24KB) loads when someone first uses the form, not with the page.
 const loadValidators = () => import("@/lib/validators");
